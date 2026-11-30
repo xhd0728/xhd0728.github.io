@@ -94,11 +94,11 @@ html {
             margin-bottom: 0.5em;
             border-bottom: none !important;
             padding-bottom: 0 !important;
-            color: #1F2733;
+            color: var(--c-text);
         }
 
         p {
-            color: #3A4550;
+            color: var(--c-text-body);
             line-height: 1.7;
             font-size: 0.93em;
         }

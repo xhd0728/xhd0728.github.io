@@ -14,6 +14,7 @@
     var visibleList = nav.querySelector(".visible-links");
     var hiddenList = nav.querySelector(".hidden-links");
     var langMenu = nav.querySelector(".masthead__lang-menu");
+    var langToggle = nav.querySelector(".lang-menu__trigger");
     if (!btn || !visibleList || !hiddenList) return;
     var breaks = [];
     var resizePending = false;
@@ -35,16 +36,17 @@
       return Math.ceil(el.getBoundingClientRect().width);
     }
 
+    function availableWidth() {
+      var edge = nav.getBoundingClientRect().right;
+      if (langToggle)
+        edge = Math.min(edge, langToggle.getBoundingClientRect().left);
+      if (!btn.classList.contains("hidden"))
+        edge = Math.min(edge, btn.getBoundingClientRect().left);
+      return Math.floor(edge - visibleList.getBoundingClientRect().left - 6);
+    }
+
     function updateNav() {
-      var langToggle = langMenu
-        ? langMenu.querySelector(".lang-menu__trigger")
-        : null;
-      var langMenuWidth = langMenu
-        ? Math.max(width(langMenu), langToggle ? width(langToggle) : 0) + 18
-        : 0;
-      var availableSpace = btn.classList.contains("hidden")
-        ? width(nav) - langMenuWidth
-        : width(nav) - width(btn) - langMenuWidth - 30;
+      var availableSpace = availableWidth();
       if (width(visibleList) > availableSpace) {
         var lastVisibleItem = visibleList.lastElementChild;
         if (!lastVisibleItem) return;
@@ -67,30 +69,32 @@
         }
       }
       if (
-        width(visibleList) > availableSpace &&
+        width(visibleList) > availableWidth() &&
         visibleList.children.length > 0
       )
         updateNav();
     }
 
+    function refreshNav() {
+      updateNav();
+      if (
+        hiddenList.contains(document.activeElement) &&
+        hiddenList.classList.contains("hidden")
+      )
+      btn.focus();
+      var masthead = document.querySelector(".masthead");
+      if (masthead)
+        document.documentElement.style.setProperty(
+          "--masthead-height",
+          Math.ceil(masthead.getBoundingClientRect().height) + "px",
+        );
+      resizePending = false;
+    }
+
     function scheduleResize() {
       if (resizePending) return;
       resizePending = true;
-      window.requestAnimationFrame(function () {
-        updateNav();
-        if (
-          hiddenList.contains(document.activeElement) &&
-          hiddenList.classList.contains("hidden")
-        )
-          btn.focus();
-        var masthead = document.querySelector(".masthead");
-        if (masthead)
-          document.documentElement.style.setProperty(
-            "--masthead-height",
-            Math.ceil(masthead.getBoundingClientRect().height) + "px",
-          );
-        resizePending = false;
-      });
+      window.requestAnimationFrame(refreshNav);
     }
 
     // Native anchor navigation preserves history, modifier clicks and the language path.
@@ -105,7 +109,6 @@
         closeNav(false);
       });
     });
-    btn.classList.add("hidden");
     btn.addEventListener("click", function () {
       if (hiddenList.classList.contains("hidden")) openNav();
       else closeNav(false);
@@ -159,7 +162,7 @@
       new ResizeObserver(scheduleResize).observe(nav);
     }
     if (document.fonts) document.fonts.ready.then(scheduleResize);
-    scheduleResize();
+    refreshNav();
   }
 
   function initSectionTracking() {
@@ -545,6 +548,7 @@
   }
 
   function initPage() {
+    document.documentElement.classList.replace("no-js", "js");
     initGreedyNav();
     initLanguageMenu();
     initSectionTracking();

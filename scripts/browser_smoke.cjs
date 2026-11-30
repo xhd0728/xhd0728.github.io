@@ -41,6 +41,13 @@ async function testEngine(name) {
         page.on("pageerror", (e) => errors.push(e.message));
         await page.goto(baseUrl + route, { waitUntil: "load" });
         await page.evaluate(() => document.fonts.ready);
+        await page.waitForFunction(() => {
+          const trigger = document.querySelector(".lang-menu__trigger");
+          const left = trigger.getBoundingClientRect().left;
+          return [...document.querySelectorAll(".visible-links a")].every(
+            (link) => link.getBoundingClientRect().right <= left,
+          );
+        });
         assert.equal(
           await page.evaluate(
             () => document.documentElement.scrollWidth > innerWidth,

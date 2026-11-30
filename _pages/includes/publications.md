@@ -162,7 +162,7 @@ CAGMamba is a context-aware gated cross-modal Mamba network for multimodal senti
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ArXiv 2026</div><a class="paper-image-link" tabindex="0" href="/images/paper/seek.webp" aria-label="View full image: SEEK paper figure"><img src='/images/paper/seek.webp' srcset="/images/thumbs/paper/seek-400.webp 400w, /images/thumbs/paper/seek-640.webp 640w, /images/thumbs/paper/seek-800.webp 800w" sizes="(min-width: 1280px) 393px, (min-width: 925px) calc((100vw - 80px) / 3), (min-width: 768px) calc((100vw - 76px) * 0.4), (min-width: 430px) 400px, calc(100vw - 48px)" alt="SEEK paper figure" loading="lazy" width="2132" height="1188"></a></div></div>
+<div class='paper-box' id='seek'><div class='paper-box-image'><div><div class="badge">FCS</div><a class="paper-image-link" tabindex="0" href="/images/paper/seek.webp" aria-label="View full image: SEEK paper figure"><img src='/images/paper/seek.webp' srcset="/images/thumbs/paper/seek-400.webp 400w, /images/thumbs/paper/seek-640.webp 640w, /images/thumbs/paper/seek-800.webp 800w" sizes="(min-width: 1280px) 393px, (min-width: 925px) calc((100vw - 80px) / 3), (min-width: 768px) calc((100vw - 76px) * 0.4), (min-width: 430px) 400px, calc(100vw - 48px)" alt="SEEK paper figure" loading="lazy" width="2132" height="1188"></a></div></div>
 <div class='paper-box-text' markdown="1">
 
 ### SEEK: Steering LLM Reasoning for RAG via Internal Reasoning Sketches

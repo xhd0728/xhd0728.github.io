@@ -2,6 +2,7 @@
 
 ## 🔥 News
 
+- *2026.11*: &nbsp;🎉 Our paper [*SEEK*](/#seek) has been accepted by *Frontiers of Computer Science* (FCS)!
 - *2026.07*: &nbsp;🎉 We open-sourced [StaffDeck](https://github.com/OpenBMB/StaffDeck) {% include github_star_badge.html project="staffdeck" %}, an enterprise digital employee platform!
 - *2026.05*: &nbsp;🎉 We released [PilotDeck](https://github.com/OpenBMB/PilotDeck) {% include github_star_badge.html project="pilotdeck" %}, a workspace-centric open-source agent operating system!
 - *2026.04*: &nbsp;🎉 Our paper [*MetaMem*](https://doi.org/10.18653/v1/2026.findings-acl.270) has been accepted at ACL 2026 (CCF-A)!
