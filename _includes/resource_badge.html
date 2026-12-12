@@ -1,2 +1,10 @@
 {%- assign badge = site.data.resource_badges[include.badge] -%}
-<a class="resource-badge" href="{{ include.url | escape }}" title="{{ include.title | escape }}"><img class="resource-badge__img" src="{{ badge.image | relative_url }}?v={{ badge.version }}" width="{{ badge.width }}" height="{{ badge.height }}" alt="{{ badge.label | escape }}: {{ badge.message | escape }}" decoding="async"></a>
+{%- assign url = badge.url -%}
+{%- if badge.label == "DOI" -%}
+  {%- assign url = "https://doi.org/" | append: badge.message -%}
+{%- elsif badge.label == "arXiv" -%}
+  {%- assign url = "https://arxiv.org/abs/" | append: badge.message -%}
+{%- elsif page.lang_key == "zh_cn" -%}
+  {%- assign url = badge.url_zh | default: url -%}
+{%- endif -%}
+<a class="resource-badge" href="{{ url | escape }}" title="{{ badge.label | escape }}: {{ badge.message | escape }}"><img class="resource-badge__img" src="{{ badge.image | relative_url }}?v={{ badge.version }}" width="{{ badge.width }}" height="{{ badge.height }}" alt="{{ badge.label | escape }}: {{ badge.message | escape }}" loading="lazy" decoding="async"></a>

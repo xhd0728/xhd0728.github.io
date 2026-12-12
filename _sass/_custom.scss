@@ -714,7 +714,7 @@ body {
   background: var(--c-surface);
   box-shadow: inset 0 1px 0 #fff, var(--shadow-sm);
 }
-.paper-box#seek {
+.paper-box[id], .paper-box h3[id] {
   scroll-margin-top: calc(var(--masthead-height, 68px) + 16px);
 }
 .paper-box:not(:last-child) {

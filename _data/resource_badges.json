@@ -7,7 +7,8 @@
     "image": "/images/resource-badges/homepage-staffdeck.svg",
     "width": 149,
     "height": 20,
-    "version": "56a7021d1b4e"
+    "version": "56a7021d1b4e",
+    "url": "https://staffdeck.openbmb.cn/"
   },
   "docs-staffdeck": {
     "label": "Docs",
@@ -17,7 +18,9 @@
     "image": "/images/resource-badges/docs-staffdeck.svg",
     "width": 117,
     "height": 20,
-    "version": "a882b4c0b6af"
+    "version": "a882b4c0b6af",
+    "url": "https://staffdeck.openbmb.cn/#/docs/introduce?lang=en",
+    "url_zh": "https://staffdeck.openbmb.cn/#/docs/introduce?lang=zh"
   },
   "homepage-pilotdeck": {
     "label": "Homepage",
@@ -27,7 +30,9 @@
     "image": "/images/resource-badges/homepage-pilotdeck.svg",
     "width": 147,
     "height": 20,
-    "version": "51b044700919"
+    "version": "51b044700919",
+    "url": "https://pilotdeck.openbmb.cn/index.en.html",
+    "url_zh": "https://pilotdeck.openbmb.cn/"
   },
   "demo-live": {
     "label": "Demo",
@@ -37,7 +42,9 @@
     "image": "/images/resource-badges/demo-live.svg",
     "width": 93,
     "height": 20,
-    "version": "5c7e52d272e7"
+    "version": "5c7e52d272e7",
+    "url": "https://pilotdeck.openbmb.cn/demo/?lang=en",
+    "url_zh": "https://pilotdeck.openbmb.cn/demo/?lang=zh-CN"
   },
   "homepage-ultrarag": {
     "label": "Homepage",
@@ -47,7 +54,8 @@
     "image": "/images/resource-badges/homepage-ultrarag.svg",
     "width": 147,
     "height": 20,
-    "version": "49d10dcfc872"
+    "version": "49d10dcfc872",
+    "url": "https://ultrarag.github.io/"
   },
   "docs-ultrarag": {
     "label": "Docs",
@@ -57,7 +65,9 @@
     "image": "/images/resource-badges/docs-ultrarag.svg",
     "width": 115,
     "height": 20,
-    "version": "db310f5eeb84"
+    "version": "db310f5eeb84",
+    "url": "https://ultrarag.openbmb.cn/pages/en/getting_started/introduction",
+    "url_zh": "https://ultrarag.openbmb.cn/"
   },
   "arxiv-2610-13348": {
     "label": "arXiv",
@@ -127,7 +137,8 @@
     "image": "/images/resource-badges/hugging-face-models.svg",
     "width": 151,
     "height": 20,
-    "version": "4564e86df465"
+    "version": "4564e86df465",
+    "url": "https://huggingface.co/collections/xhd0728/taste-plus"
   },
   "doi-10-1007-978-981-95-6426-2-52": {
     "label": "DOI",
@@ -147,7 +158,8 @@
     "image": "/images/resource-badges/homepage-llmspark.svg",
     "width": 147,
     "height": 20,
-    "version": "a4e01425ef01"
+    "version": "a4e01425ef01",
+    "url": "https://llmsparks.github.io"
   },
   "arxiv-2509-16610": {
     "label": "arXiv",
@@ -177,7 +189,8 @@
     "image": "/images/resource-badges/homepage-mmad.svg",
     "width": 131,
     "height": 20,
-    "version": "b1c8023e6e23"
+    "version": "b1c8023e6e23",
+    "url": "https://daria8976.github.io/mmad-page/"
   },
   "doi-10-63317-4s5pfq3wxzuq": {
     "label": "DOI",
@@ -207,7 +220,8 @@
     "image": "/images/resource-badges/hugging-face-dataset.svg",
     "width": 155,
     "height": 20,
-    "version": "14d3b4055660"
+    "version": "14d3b4055660",
+    "url": "https://huggingface.co/datasets/sxs-shuo/MemShot"
   },
   "arxiv-2604-03650": {
     "label": "arXiv",

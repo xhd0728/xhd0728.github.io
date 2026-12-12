@@ -1,0 +1,68 @@
+- id: staffdeck
+  title: "StaffDeck: Enterprise Digital Employee Platform"
+  title_zh: "StaffDeck：面向企业的数字员工构建与管理平台"
+  authors: >-
+    [ModelBest](https://modelbest.cn/),
+    [NEU-ModelBest Data Intelligence Joint Lab](https://neuir.github.io/),
+    [THUNLP](https://nlp.csai.tsinghua.edu.cn/),
+    [OpenBMB](https://openbmb.cn/),
+    and [AI9Stars](https://github.com/AI9Stars)
+  authors_zh: "[面壁智能](https://modelbest.cn/)、[东北大学-面壁智能数据智能联合实验室](https://neuir.github.io/)、[清华大学 THUNLP 实验室](https://nlp.csai.tsinghua.edu.cn/)、[OpenBMB](https://openbmb.cn/) 与 [AI9Stars](https://github.com/AI9Stars)"
+  width: 1672
+  height: 857
+  alt: "StaffDeck project banner"
+  alt_zh: "StaffDeck 项目横幅"
+  resources:
+    - homepage-staffdeck
+    - docs-staffdeck
+  github: staffdeck
+  summary: >-
+    StaffDeck is an enterprise platform for building and managing digital employees. It turns
+    professional experience, business processes, and decision criteria into digital employees that can
+    work continuously, take over repetitive tasks, and preserve individual expertise as reusable,
+    evolvable, and traceable organizational assets.
+  summary_zh: "StaffDeck 是一套面向企业的数字员工构建与管理平台，帮助专业员工将工作经验、业务流程和判断标准固化为可以持续工作的数字员工，接手重复性任务，并将个人能力沉淀为可复用、可迭代、可追溯的组织资产。"
+
+- id: pilotdeck
+  title: "PilotDeck: A Workspace-Centric Open-Source Agent Operating System"
+  title_zh: "PilotDeck：以工作区为中心的开源智能体操作系统"
+  authors: >-
+    [THUNLP](https://nlp.csai.tsinghua.edu.cn/),
+    [ModelBest](https://modelbest.cn/),
+    [OpenBMB](https://openbmb.cn/),
+    and [AI9Stars](https://github.com/AI9Stars)
+  authors_zh: "[THUNLP](https://nlp.csai.tsinghua.edu.cn/)、[ModelBest](https://modelbest.cn/)、[OpenBMB](https://openbmb.cn/) 与 [AI9Stars](https://github.com/AI9Stars)"
+  width: 1672
+  height: 941
+  alt: "PilotDeck project banner"
+  alt_zh: "PilotDeck 项目横幅"
+  resources:
+    - homepage-pilotdeck
+    - demo-live
+  github: pilotdeck
+  summary: >-
+    PilotDeck is an open-source agent operating system built around workspace-level isolation, white-box
+    memory, smart routing, and always-on background execution for long-running productivity tasks.
+  summary_zh: "PilotDeck 是一款以工作区为核心的开源智能体操作系统，面向长周期的生产力场景，提供工作区隔离、白盒记忆、智能路由以及常驻后台运行等能力。"
+
+- id: ultrarag
+  title: "UltraRAG 3.0: No More \"Blind-Box\" Development — Every Line of Reasoning Made Explicit"
+  title_zh: "UltraRAG 3.0：告别“盲盒式”开发，让每一行推理都清晰可见"
+  authors: >-
+    [THUNLP](https://nlp.csai.tsinghua.edu.cn/),
+    [NEU-ModelBest Data Intelligence Joint Lab](https://neuir.github.io/),
+    [OpenBMB](https://openbmb.cn/),
+    and [AI9Stars](https://github.com/AI9Stars)
+  authors_zh: "[THUNLP](https://nlp.csai.tsinghua.edu.cn/)、[NEU-ModelBest数据智能联合实验室](https://neuir.github.io/)、[OpenBMB](https://openbmb.cn/) 与 [AI9Stars](https://github.com/AI9Stars)"
+  width: 3680
+  height: 1840
+  alt: "UltraRAG project logo"
+  alt_zh: "UltraRAG 项目标志"
+  resources:
+    - homepage-ultrarag
+    - docs-ultrarag
+  github: ultrarag
+  summary: >-
+    UltraRAG is a low-code MCP-based RAG framework that standardizes retrieval and generation components
+    as MCP servers, with visual orchestration, evaluation, and demo deployment workflows.
+  summary_zh: "UltraRAG 是一个基于 MCP 的低代码 RAG 框架，将检索与生成模块标准化为 MCP Server，并提供可视化编排、评测与演示部署的一站式流程。"

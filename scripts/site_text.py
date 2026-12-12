@@ -4,7 +4,9 @@ from pathlib import Path
 
 
 def chinese_characters(root: Path) -> set[str]:
-    files = [root / "_config.yml", root / "assets/js/main.js"]
+    files = [root / "_config.yml", root / "404.html"]
+    files += list((root / "assets/js").glob("*.js"))
+    files += list((root / "_layouts").glob("*.html"))
     files += list((root / "_pages").rglob("*.md"))
     files += list((root / "_includes").rglob("*.html"))
     files += list((root / "_data").glob("*.yml"))

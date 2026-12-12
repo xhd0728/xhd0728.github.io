@@ -1,0 +1,51 @@
+{%- assign card = include.entry -%}
+{%- assign heading = card.title -%}
+{%- assign authors = card.authors -%}
+{%- assign summary = card.summary -%}
+{%- assign alt = card.alt -%}
+{%- assign venue = card.venue | default: "GitHub Repo" -%}
+{%- assign card_id = card.id -%}
+{%- if include.folder == "projects" -%}
+  {%- assign card_id = "project-" | append: card.id -%}
+{%- endif -%}
+{%- if page.lang_key == "zh_cn" -%}
+  {%- assign heading = card.title_zh | default: heading -%}
+  {%- assign authors = card.authors_zh | default: authors -%}
+  {%- assign summary = card.summary_zh -%}
+  {%- assign alt = card.alt_zh -%}
+  {%- assign venue = card.venue | default: "GitHub 仓库" -%}
+{%- endif -%}
+{%- assign stem = include.folder | append: "/" | append: card.id -%}
+{%- assign original = "/images/" | append: stem | append: ".webp" | relative_url -%}
+{%- assign thumb = "/images/thumbs/" | append: stem | relative_url -%}
+{%- assign version = "" -%}
+{%- if card.version -%}{%- assign version = "?v=" | append: card.version -%}{%- endif -%}
+<div class="paper-box" id="{{ card_id }}">
+  <div class="paper-box-image">
+    <div>
+      <div class="badge">{{ venue | escape }}</div>
+      <a class="paper-image-link" href="{{ original }}{{ version }}" aria-label="{% if page.lang_key == 'zh_cn' %}查看大图：{% else %}View full image: {% endif %}{{ alt | escape }}">
+        <img src="{{ original }}{{ version }}"
+             srcset="{{ thumb }}-400.webp{{ version }} 400w, {{ thumb }}-640.webp{{ version }} 640w, {{ thumb }}-800.webp{{ version }} 800w"
+             sizes="auto, (min-width: 1280px) 393px, (min-width: 925px) calc((100vw - 80px) / 3), (min-width: 768px) calc((100vw - 76px) * 0.4), (min-width: 430px) 400px, calc(100vw - 48px)"
+             alt="{{ alt | escape }}" loading="lazy" decoding="async" width="{{ card.width }}" height="{{ card.height }}">
+      </a>
+    </div>
+  </div>
+  <div class="paper-box-text" markdown="1">
+
+### {{ heading }}
+
+{{ authors }}
+
+<div class="paper-resources">
+{% for resource in card.resources %}
+{% include resource_badge.html badge=resource %}
+{% endfor %}
+{% if card.github %}{% include github_star_badge.html project=card.github %}{% endif %}
+</div>
+
+{{ summary }}
+
+  </div>
+</div>
