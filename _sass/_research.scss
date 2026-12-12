@@ -1,0 +1,135 @@
+/* Research cards share a two-column layout with the figure below the text on phones. */
+.paper-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "text" "image";
+  align-items: center;
+  row-gap: 12px;
+  padding: 0.8em 0.6em;
+  margin-bottom: 0.9em;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &, h3[id] { scroll-margin-top: calc(var(--masthead-height, 68px) + 16px); }
+
+  &:hover, &:focus-within {
+    box-shadow: var(--shadow-md);
+    border-color: var(--c-border-hover);
+  }
+
+  &:target {
+    border-color: var(--c-primary-light);
+    box-shadow: 0 0 0 3px var(--c-accent-soft);
+  }
+
+  @media (min-width: $medium) {
+    grid-template-columns: 40% minmax(0, 1fr);
+    grid-template-areas: "image text";
+    padding: 1.5em 1.3em;
+  }
+}
+
+.paper-box-text {
+  grid-area: text;
+  min-width: 0;
+
+  @media (min-width: $medium) { padding-inline-start: 2em; }
+
+  h3 {
+    color: var(--c-text);
+    font-size: 1.12em;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0.3em 0 0.5em;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    color: var(--c-text-body);
+    line-height: 1.7;
+    text-wrap: pretty;
+    font-size: 0.93em;
+  }
+}
+
+/* Keep short author names together, with wrapping allowed for long affiliations. */
+.paper-box:not([id^="project-"]) .paper-box-text p:first-of-type {
+  a, strong { display: inline-block; max-width: 100%; }
+}
+
+.paper-box-image {
+  grid-area: image;
+  width: 100%;
+  max-width: 400px;
+  justify-self: center;
+
+  .badge {
+    display: inline-block;
+    margin-bottom: 7px;
+    padding: 1px 8px;
+    background: #edf3f9;
+    border: 1px solid #cbd8e6;
+    border-radius: var(--radius-sm);
+    color: #315879;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.04em;
+  }
+}
+
+.paper-image-link {
+  display: block;
+  border-radius: var(--radius-sm);
+  cursor: zoom-in;
+
+  &:focus-visible {
+    outline: 3px solid var(--c-primary);
+    outline-offset: 4px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: inherit;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  &:hover img { box-shadow: var(--shadow-md); }
+}
+
+/* Use the HTML dimensions to reserve space even before lazy SVGs are fetched. */
+.scholar-badge-inline { white-space: nowrap; }
+.scholar-badge, .github-star-badge, .resource-badge {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: text-bottom;
+  max-width: 100%;
+
+  img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+  }
+
+  &:hover { filter: brightness(0.96); }
+  &:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; }
+}
+
+.paper-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  align-items: center;
+  margin-bottom: 0.24rem;
+
+  a {
+    min-height: 30px;
+
+    @media (pointer: coarse) { min-height: 36px; }
+  }
+}
