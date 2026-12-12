@@ -1,78 +1,144 @@
-forked from [acad-homepage](https://github.com/RayeRen/acad-homepage.github.io)
+# Haidong Xin’s homepage
 
-Use the Ruby version in `.ruby-version` for local development and CI. GitHub Actions
-uses Ubuntu 24.04 explicitly so a change to `ubuntu-latest` cannot silently switch
-the build environment. When upgrading the runner image, check that `ruby/setup-ruby`
-provides the selected Ruby patch release for that image.
+[English](https://xinhaidong.top/) · [简体中文](https://xinhaidong.top/zh_cn/) · [News feed](https://xinhaidong.top/feed.xml)
 
-```shell
-# install
+This Jekyll site is based on [acad-homepage](https://github.com/RayeRen/acad-homepage.github.io).
+The two profiles share navigation, research cards, people links and metadata.
+
+## Preview and validate
+
+Use the Ruby version in `.ruby-version` with Bundler. Run commands from the repository root.
+
+```sh
 bundle install
-
-# local preview only
 bundle exec jekyll serve
+```
 
-# production build
+For a production build, stop the preview server and run the following commands.
+The production plugin fingerprints the compiled stylesheet, scripts and web fonts.
+Keep plugins enabled and use a production build for publication.
+
+```sh
 JEKYLL_ENV=production bundle exec jekyll build
-
-# validate generated links, bilingual content, metadata, and icons
 python3 scripts/check_site.py
+python3 -m unittest scripts.test_badges
+bash scripts/test_publish_branch.sh
 ```
 
-The icon fonts are checked-in WOFF2 subsets. After adding an icon, install the optional
-`fonttools[woff]` authoring dependency and run `python3 scripts/subset_icon_fonts.py`.
-Keep the corresponding selector in `_sass/vendor/font-awesome/_icons-subset.scss`.
+The checker uses the Python standard library. It checks local files, anchors, translated
+cards, canonical URLs, language alternates, structured data, badges, font coverage,
+cache keys, site verification files, the sitemap and the Atom feed. The publishing test
+creates a disposable local Git remote and permits only the file transport.
 
-GitHub star badges in News, projects, and publications are saved locally so they remain visible without a third-party
-request. Run `python3 scripts/update_github_star_badges.py` to refresh them; the publishing
-workflow also refreshes them before each build and keeps saved badges if the service is unavailable.
+### Browser and accessibility checks
 
-Other resource links use the standard Shields.io `flat` style, also stored locally.
-Their shared labels, full DOI identifiers, icons and colors live in `_data/resource_badges.json`.
-Colors distinguish resource types: arXiv red, Hugging Face yellow, Homepage blue,
-Docs teal, Demo green, and DOI orange.
-After changing them, run `python3 scripts/build_resource_badges.py` to regenerate the SVGs.
+Use Node.js 22.12 or newer and Python 3.11 or newer. Tests start a private server on a
+free loopback port, block external browser requests and write reports to a temporary
+directory. Set `REPORT_DIR` to keep reports in a specific directory outside the site.
 
-For the optional browser regression suite, install Playwright without changing the
-Ruby build (`npm install --no-save --package-lock=false playwright`, then
-`npx playwright install chromium webkit firefox`). Serve `_site` locally and run:
-
-```shell
-python3 -m http.server 4173 --bind 127.0.0.1 --directory _site
-# In another terminal; outputs screenshots and JSON to a temporary directory.
-node scripts/browser_smoke.cjs
+```sh
+npm ci --ignore-scripts
+npx playwright install chromium webkit firefox
+npm test
 ```
 
-`SITE_URL` and `REPORT_DIR` override the preview URL and artifact directory. The suite
-blocks third-party requests and checks both languages at eight viewport widths,
-keyboard interaction, language navigation, image previews, and no-JavaScript fallback.
-Run `node scripts/browser_compat.cjs` for the additional keyboard, history,
-short-window, landscape, and unavailable-dialog regression cases.
+For the CI subset, install only Chromium and run `npm test -- chromium`.
+The browser tests cover both languages, keyboard and touch-sized controls,
+section history, image previews, recovery from missing images and pages, and
+navigation without JavaScript. Chromium also runs axe scans and offline analytics
+tests. The individual scripts still support `SITE_URL` for a running local preview.
 
-Paper/project thumbnails can be rebuilt with `python3 scripts/build_thumbnails.py`
-(optional dependency: Pillow). The 400/640/800 px files are generated from the
-full-size originals, which are preserved for image previews.
+## Edit the content
 
-The Chinese fallback is an OFL-licensed Noto Sans SC subset with a content-hashed
-filename. After adding Chinese text, the validator checks its character coverage.
-To rebuild, download the [source TTF](https://github.com/google/fonts/raw/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf)
-and run `python3 scripts/subset_chinese_font.py /path/to/NotoSansSC.ttf` using the
-optional `fonttools[woff]` dependency. The generated font and coverage manifest
-are checked in; normal builds do not download or regenerate fonts.
+| Change | Source |
+| --- | --- |
+| English and Chinese prose, news, education and experience | `_pages/includes/` and `_pages/includes_zh/` |
+| Section order and modification dates | `_pages/about.md` and `_pages/zh_cn.md` |
+| Shared section IDs and translated menu labels | `_data/navigation.yml` and `_data/languages.yml` |
+| Profile links, job title, location and site settings | `_config.yml` |
+| Organization names, links and logos | `_data/organizations.yml` |
+| Papers and projects in display order | `_data/publications.yml` and `_data/projects.yml` |
+| Resource links, DOI and arXiv identifiers | `_data/resource_badges.json` |
+| GitHub repositories and saved counts | `_data/github_star_badges.json` |
 
-Do not deploy the `_site` output generated by `jekyll serve`. Use the production build or the GitHub Actions workflow output instead.
+Keep existing IDs stable for incoming links and language switching. A paper uses
+`#<id>` and a project uses `#project-<id>`. Supply both summaries, both image
+descriptions and the original image dimensions. Preserve contribution markers
+with `<sup>` in author lists. Update `last_modified_at` on the profiles you change.
+The sitemap and feed reuse those dates. The feed renders the two news sections.
 
-Production deployment is handled by GitHub Actions:
+### Regenerate local assets
 
-- Push to `main`
-- Workflow builds the site into `_site`
-- Workflow force-pushes the built output to the `cloudflare-pages` branch
-- Cloudflare Pages should use `cloudflare-pages` as the production branch
+- Put the full-size WebP in `images/paper/` or `images/projects/` using its data ID.
+  With Pillow installed, run `python3 scripts/build_thumbnails.py` for the 400, 640
+  and 800 px variants. The original stays available for the full-size preview.
+- Run `python3 scripts/build_resource_badges.py` after changing static badge labels
+  or colors. Review and commit the generated SVGs and manifest together.
+- Run `python3 scripts/update_github_star_badges.py` to refresh saved stars.
+  Each entry needs a repository and a saved label such as `Code Stars: 0`.
+  Only the verified count enters the local SVG template. An unavailable service
+  leaves the saved value in use.
+- For icon or Chinese font changes, install `fonttools[woff]`. Run
+  `python3 scripts/subset_icon_fonts.py` after changing icon classes. If the checker
+  reports missing Chinese characters, download the
+  [Noto Sans SC source](https://github.com/google/fonts/raw/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf)
+  and run `python3 scripts/subset_chinese_font.py /path/to/NotoSansSC.ttf`.
+  Commit the generated selectors, fonts, coverage manifest and stylesheet changes.
 
-Recommended Cloudflare Pages settings for this repo:
+## Citation updates
 
-- Production branch: `cloudflare-pages`
-- Preview branch control: `None`
-- Build command: leave blank
-- Build output directory: `.`
-- Custom domain: `https://xinhaidong.top`
+```sh
+python3 -m venv /tmp/homepage-citation
+/tmp/homepage-citation/bin/python -m pip install -r citation/requirements.txt
+/tmp/homepage-citation/bin/python -m unittest discover -s citation
+```
+
+The scheduled workflow runs daily at 09:17 in Shanghai. When `SERPAPI_API_KEY`
+is configured, the updater checks the remaining quota and reserves five searches.
+It can also read the public profile directly. A failed live fetch leaves the last
+successful `google-scholar-stats` branch in place. The workflow can reuse previously
+verified publications when only part of a fresh list is available.
+
+Local builds use the manual default in `_data/google_scholar_stats.json`.
+During publication, `python3 -m citation.prepare_site` replaces this file **in the
+disposable checkout** with the matching author ID and validated count from the stats
+branch. If that fails it tries the last published badge for the same author, then
+keeps the manual default. Jekyll generates the citation SVG and both labels together.
+
+## Analytics
+
+`assets/js/analytics.js` runs only on production profile pages at the configured
+origin. It waits for prerender activation and skips the configured providers when
+Global Privacy Control or Do Not Track is enabled. The loader passes an allowlisted
+campaign query to the initial page view. Fragment navigation emits a section event.
+
+| Event | Identifier |
+| --- | --- |
+| `section_select` | Navigation anchor |
+| `language_switch` | Destination language |
+| `resource_open` | Resource type and paper, project or profile ID |
+
+The custom handlers omit email addresses, link text and full destination URLs.
+Busuanzi displays the site-wide page view total. The offline suite inspects queued
+Google and Baidu commands and simulated network failures. Check actual event
+delivery, provider-side automatic events and any Cloudflare-injected analytics in
+their respective dashboards after publishing.
+
+## Deployment
+
+Pull requests run the production build, site and browser checks, citation tests
+and local Git publishing tests. GitHub Actions uses Ubuntu 24.04. When changing
+the runner, check the selected Ruby patch against the runner’s available builds.
+
+A push to `main`, a manual run on `main` or a successful Scholar update starts
+`Publish site for Cloudflare Pages`. The job checks out the latest main branch,
+refreshes badges, builds and validates the site, then runs the Chromium suite.
+The publisher compares the generated tree with `cloudflare-pages`, skips identical
+or superseded builds and pushes a fast-forward commit. A concurrent write fails
+safely. Rerun from the latest source after investigating the conflict.
+
+For Cloudflare Pages use production branch `cloudflare-pages`, no preview branches,
+an empty build command, output directory `.` and custom domain `xinhaidong.top`.
+After a release check the Actions run, the generated branch and the Cloudflare
+deployment separately. Verify both public URLs, the citation badge, the sitemap,
+the 404 response and the cache headers on versioned assets.
