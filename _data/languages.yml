@@ -4,6 +4,7 @@ main:
   button_label: "EN"
   path: "/"
   lang: "en"
+  locale: "en_US"
   hreflang: "en"
   home_label: "Homepage"
   indexable: true
@@ -13,6 +14,7 @@ main:
   button_label: "简中"
   path: "/zh_cn/"
   lang: "zh-CN"
+  locale: "zh_CN"
   hreflang: "zh-CN"
   home_label: "主页"
   indexable: true

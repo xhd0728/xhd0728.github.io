@@ -84,6 +84,9 @@
   {% for language in site.data.languages.main %}
     {% unless language.indexable == false %}
 <link rel="alternate" hreflang="{{ language.hreflang | default: language.lang }}" href="{{ language.path | absolute_url }}">
+      {% unless language.key == page.lang_key %}
+<meta property="og:locale:alternate" content="{{ language.locale }}">
+      {% endunless %}
     {% endunless %}
   {% endfor %}
 <link rel="alternate" hreflang="x-default" href="{{ "/" | absolute_url }}">
@@ -116,7 +119,8 @@
   "name": {{ document_title | jsonify }},
   "description": {{ seo_description | jsonify }},
   "inLanguage": {{ seo_locale | replace: "_", "-" | jsonify }},
-  "url": {{ canonical_url | jsonify }}{% if seo_image_url %},
+  "url": {{ canonical_url | jsonify }}{% if page.last_modified_at %},
+  "dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }}{% endif %}{% if seo_image_url %},
   "image": {{ seo_image_url | jsonify }}{% endif %}{% if jsonld_type == "ProfilePage" %},
   "mainEntity": {
     "@type": "Person",

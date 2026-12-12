@@ -1,0 +1,27 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+{% assign profiles = site.pages | where: "schema_type", "ProfilePage" | sort: "last_modified_at" | reverse -%}
+{% assign news = site.data.navigation.main | where: "id", "news" | first -%}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <id>{{ page.url | absolute_url | xml_escape }}</id>
+  <title>{{ site.title | xml_escape }} — {{ news.en }}</title>
+  <updated>{{ profiles.first.last_modified_at | date_to_xmlschema }}</updated>
+  <link rel="self" href="{{ page.url | absolute_url | xml_escape }}"/>
+  <link rel="alternate" href="{{ '/' | absolute_url | xml_escape }}"/>
+  <author><name>{{ site.author.name | xml_escape }}</name></author>
+  {% for profile in profiles %}
+  {% assign home = profile.url | absolute_url | xml_escape %}
+  {% capture updates %}{% if profile.lang_key == "zh_cn" %}{% include_relative _pages/includes_zh/news.md %}{% else %}{% include_relative _pages/includes/news.md %}{% endif %}{% endcapture %}
+  <entry xml:lang="{{ profile.lang }}">
+    <id>{{ home }}#news</id>
+    <title>{{ site.title | xml_escape }} — {{ news[profile.lang_key] | xml_escape }}</title>
+    <updated>{{ profile.last_modified_at | date_to_xmlschema }}</updated>
+    <link href="{{ home }}#news" rel="alternate"/>
+    <content type="html" xml:base="{{ home }}">{{ updates | markdownify | split: "</h2>" | last | xml_escape }}</content>
+  </entry>
+  {% endfor %}
+</feed>

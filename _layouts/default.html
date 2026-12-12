@@ -1,14 +1,11 @@
 ---
-layout: compress
 ---
 
 <!doctype html>
 <html lang="{{ page.lang | default: site.lang | default: 'en' }}" class="no-js">
-  {% assign microdata_type = page.microdata_type | default: page.schema_type | default: 'WebPage' %}
-  {% capture asset_version %}{{ site.time | date: '%Y%m%d%H%M%S' }}{% endcapture %}
   <head>
-    {% include head.html asset_version=asset_version %}
-    {% include head/custom.html asset_version=asset_version %}
+    {% include head.html %}
+    {% include head/custom.html %}
   </head>
 
   <body id="top"{% if page.text_direction == "rtl" %} class="page--rtl"{% endif %}>
@@ -19,19 +16,17 @@ layout: compress
 
     <main id="main"{% unless page.author_profile or layout.author_profile or page.sidebar %} class="main--full"{% endunless %}>
       {% include sidebar.html %}
-    
-      <article id="main-content" class="page" tabindex="-1" itemscope itemtype="https://schema.org/{{ microdata_type }}">
-        {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-        {% if page.description %}<meta itemprop="description" content="{{ page.description | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+
+      <article id="main-content" class="page" tabindex="-1">
         <div class="page__inner-wrap">
-          <section class="page__content" itemprop="text"{% if page.text_direction %} dir="{{ page.text_direction }}"{% endif %}>
+          <section class="page__content"{% if page.text_direction %} dir="{{ page.text_direction }}"{% endif %}>
             {{ content }}
           </section>
         </div>
       </article>
     </main>
 
-    {% include scripts.html asset_version=asset_version %}
+    {% include scripts.html %}
 
   </body>
 </html>

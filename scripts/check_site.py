@@ -4,8 +4,8 @@ Run after a production build: python3 scripts/check_site.py [_site]
 Uses only the Python standard library, so the same check runs in CI.
 """
 
-import json
 import hashlib
+import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -13,6 +13,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 from site_text import chinese_characters
+
+HOMES = {"en": "https://xinhaidong.top/", "zh-CN": "https://xinhaidong.top/zh_cn/"}
 
 
 class Page(HTMLParser):
@@ -22,6 +24,10 @@ class Page(HTMLParser):
         self.references = []
         self.metadata = {}
         self.duplicates = []
+        self.alternates = {}
+        self.identities = []
+        self.profile_links = []
+        self.card_ids = []
         self.jsonld = []
         self.in_jsonld = False
         self.star_badges = []
@@ -45,6 +51,10 @@ class Page(HTMLParser):
             self.metadata["lang"] = attrs.get("lang")
         if tag == "a":
             self.resource_href = attrs.get("href") if "resource-badge" in attrs.get("class", "").split() else None
+            if attrs.get("itemprop") == "sameAs":
+                self.profile_links.append(attrs["href"])
+        if "paper-box" in attrs.get("class", "").split():
+            self.card_ids.append(attrs["id"])
         if tag == "img" and "/images/github-stars/" in attrs.get("src", ""):
             self.star_badges.append(attrs)
         if tag == "img" and "/images/resource-badges/" in attrs.get("src", ""):
@@ -53,6 +63,10 @@ class Page(HTMLParser):
             self.metadata[attrs.get("property", attrs.get("name"))] = attrs.get("content")
         if tag == "link" and attrs.get("rel") == "canonical":
             self.metadata["canonical"] = attrs.get("href")
+        if tag == "link" and attrs.get("hreflang"):
+            self.alternates[attrs["hreflang"]] = attrs["href"]
+        if tag == "link" and attrs.get("rel") == "me":
+            self.identities.append(attrs["href"])
         if tag == "script" and attrs.get("type") == "application/ld+json":
             self.in_jsonld = True
 
@@ -89,10 +103,14 @@ def main():
         if target.is_dir():
             target /= "index.html"
         checked += 1
-        if not target.is_file():
+        if not target.is_relative_to(root) or not target.is_file():
             errors.append(f"{origin.relative_to(root)}: missing {reference}")
         elif url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
             errors.append(f"{origin.relative_to(root)}: missing anchor {reference}")
+        elif target.suffix in {".js", ".css", ".woff2"}:
+            digest = hashlib.sha256(target.read_bytes()).hexdigest()[:12]
+            if url.query != f"v={digest}":
+                errors.append(f"{origin.relative_to(root)}: stale cache key for {reference}")
 
     for path, page in pages.items():
         errors.extend(f"{path.relative_to(root)}: duplicate id {value}" for value in page.duplicates)
@@ -104,18 +122,24 @@ def main():
 
     for route, lang in [("index.html", "en"), ("zh_cn/index.html", "zh-CN")]:
         page = pages[root / route]
-        expected_url = "https://xinhaidong.top/" + ("zh_cn/" if lang == "zh-CN" else "")
-        assert page.metadata["canonical"] == expected_url
+        expected_url = HOMES[lang]
+        assert page.metadata["canonical"] == page.metadata["og:url"] == expected_url
+        assert page.alternates == {**HOMES, "x-default": HOMES["en"]}
+        assert page.metadata["og:locale:alternate"] == ("zh_CN" if lang == "en" else "en_US")
         assert page.metadata["lang"] == lang
         check_reference(page.metadata["og:image"], root / route)
         assert page.metadata["og:image:type"] == "image/jpeg"
-        assert page.jsonld[0]["@type"] == "ProfilePage"
+        profile, = page.jsonld
+        assert profile["@type"] == "ProfilePage" and profile["url"] == expected_url
+        assert profile["mainEntity"]["@type"] == "Person"
+        assert page.profile_links == page.identities == profile["mainEntity"]["sameAs"]
+        assert any(urlsplit(ref).path == "/assets/js/analytics.js" for ref in page.references)
         assert len(re.findall(r"<h1[ >]", (root / route).read_text())) == 1, "Use a single primary heading"
         text = (root / route).read_text()
         assert text.count("<h3 id=\"test-time-memory-construction\">") == 1, "New paper must appear once"
         assert "https://arxiv.org/abs/2610.13348" in text
         assert "https://github.com/OpenBMB/T2Mem" in text
-        assert re.search(r"\d{4}-\d{2}-\d{2}", text)
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}T.+", profile["dateModified"])
         assert not re.search(r"\$\^", text), "Author markers should work without MathJax"
         assert "img.shields.io/" not in text, "Resource badges should not depend on an external API"
         assert page.star_badges, "Restore the GitHub star badges in both languages"
@@ -132,6 +156,10 @@ def main():
 
     en = (root / "index.html").read_text()
     zh = (root / "zh_cn/index.html").read_text()
+    assert pages[root / "index.html"].card_ids == pages[root / "zh_cn/index.html"].card_ids
+    missing = pages[root / "404.html"]
+    assert "noindex" in missing.metadata["robots"] and not missing.alternates
+    assert not any("analytics.js" in ref for ref in missing.references)
     assert [badge["src"] for badge in pages[root / "index.html"].star_badges] == [badge["src"] for badge in pages[root / "zh_cn/index.html"].star_badges], "Bilingual GitHub star badge mismatch"
     assert [badge["src"] for badge in pages[root / "index.html"].resource_badges] == [badge["src"] for badge in pages[root / "zh_cn/index.html"].resource_badges], "Bilingual resource badge mismatch"
     for expression in [r"src=['\"](/images/(?:paper|projects)/[^'\"]+)", r"href=\"(https://arxiv.org/abs/[^\"]+)\""]:
@@ -141,11 +169,24 @@ def main():
     for icon in manifest["icons"]:
         check_reference(icon["src"], root / "index.html")
         assert icon["sizes"] in ("192x192", "512x512")
-    for filename in ("sitemap.xml", "feed.xml"):
-        ElementTree.parse(root / filename)
-    assert not (root / "scripts").exists(), "Do not publish validation source files"
+    sitemap = ElementTree.parse(root / "sitemap.xml")
+    assert sorted(node.text for node in sitemap.findall("{*}url/{*}loc")) == sorted(HOMES.values())
+    feed = ElementTree.parse(root / "feed.xml")
+    entries = feed.findall("{*}entry")
+    assert len(entries) == len(HOMES)
+    assert {entry.findtext("{*}id") for entry in entries} == {home + "#news" for home in HOMES.values()}
+    for entry in entries:
+        assert "<li>" in entry.findtext("{*}content"), "Each feed entry needs actual news"
+    for asset in ("scripts", "node_modules", "package.json", "package-lock.json", "assets/css/main.css.map",
+                  "assets/fonts/site-zh-coverage.json", "redirects.json"):
+        assert not (root / asset).exists(), f"Do not publish {asset}"
+    for font in (root / "assets/fonts").iterdir():
+        assert font.suffix in {".woff2", ".txt"}, f"Unexpected font asset {font.name}"
     source_root = Path(__file__).resolve().parents[1]
-    coverage = json.loads((root / "assets/fonts/site-zh-coverage.json").read_text())
+    for pattern in ("google*.html", "baidu_verify_*.html"):
+        for proof in source_root.glob(pattern):
+            assert proof.read_bytes() == (root / proof.name).read_bytes(), "Keep verification files verbatim"
+    coverage = json.loads((source_root / "assets/fonts/site-zh-coverage.json").read_text())
     assert chinese_characters(source_root) <= set(coverage["characters"]), "Rebuild the Chinese fallback after adding Chinese text"
     font_data = (root / "assets/fonts" / coverage["file"]).read_bytes()
     assert font_data.startswith(b"wOF2") and hashlib.sha256(font_data).hexdigest() == coverage["sha256"], "Chinese font and coverage manifest must match"

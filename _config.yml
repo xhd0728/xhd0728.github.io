@@ -37,7 +37,7 @@ author:
   job_title: "Algorithm Engineer"
   affiliations:
   - name: "ModelBest"
-    url: "https://github.com/OpenBMB"
+    url: "https://modelbest.cn/"
   - name: "TsinghuaNLP"
     url: "https://nlp.csai.tsinghua.edu.cn/"
   location: "Beijing, China"
@@ -76,6 +76,14 @@ include:
 exclude:
 - citation
 - scripts
+- package.json
+- package-lock.json
+# Icon source files are used by the font subsetting tools only.
+- assets/css/academicons*
+- assets/fonts/academicons.*
+- assets/fonts/fa-*
+- assets/fonts/apple
+- assets/fonts/site-zh-coverage.json
 - _pages/includes
 - _pages/includes_zh
 - "*.sublime-project"
@@ -113,6 +121,15 @@ kramdown:
 
 # Defaults
 defaults:
+# Serve search ownership proofs verbatim, outside the public sitemap.
+- scope:
+    path: "google*.html"
+  values:
+    sitemap: false
+- scope:
+    path: "baidu_verify_*.html"
+  values:
+    sitemap: false
 # _pages
 - scope:
     path: ""
@@ -138,6 +155,7 @@ defaults:
 # Sass/SCSS
 sass:
   sass_dir: _sass
+  sourcemap: development
   load_paths:
   - _sass
   style: compressed # http://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
@@ -153,12 +171,7 @@ timezone: Asia/Shanghai # http://en.wikipedia.org/wiki/List_of_tz_database_time_
 # Plugins
 plugins:
 - jekyll-sitemap
-- jekyll-feed
 - jekyll-redirect-from
 
-# HTML Compression
-# - http://jch.penibelst.de/
-compress_html:
-  clippings: all
-  ignore:
-    envs: development
+redirect_from:
+  json: false
