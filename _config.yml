@@ -74,6 +74,7 @@ include:
 - _pages
 - _headers
 exclude:
+- gs_data.json
 - citation
 - scripts
 - package.json

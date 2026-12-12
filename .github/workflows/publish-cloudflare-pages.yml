@@ -8,27 +8,32 @@ on:
   workflow_run:
     workflows:
       - Update Google Scholar stats
+    branches: [main]
     types:
       - completed
 
 permissions:
   contents: write
 
-concurrency:
-  group: cloudflare-pages-deploy
-  cancel-in-progress: true
-
 jobs:
   publish:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    concurrency:
+      group: cloudflare-pages-deploy
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     env:
       JEKYLL_ENV: production
-      DEPLOY_BRANCH: cloudflare-pages
+      BUNDLE_FROZEN: "true"
 
     steps:
       - name: Check out source
         uses: actions/checkout@v7
+        with:
+          ref: main
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
@@ -48,24 +53,5 @@ jobs:
       - name: Validate generated site
         run: python3 scripts/check_site.py
 
-      - name: Publish built site to deploy branch
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          rm -rf /tmp/cloudflare-pages
-          mkdir -p /tmp/cloudflare-pages
-          rsync -a --delete _site/ /tmp/cloudflare-pages/
-          touch /tmp/cloudflare-pages/.nojekyll
-
-          cd /tmp/cloudflare-pages
-          git init -b "${DEPLOY_BRANCH}"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --all
-          if git diff --cached --quiet; then
-            echo "No generated site changes to publish."
-            exit 0
-          fi
-          git commit -m "Deploy ${GITHUB_SHA}"
-          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git push --force origin "HEAD:${DEPLOY_BRANCH}"
+      - name: Publish changed files to the Pages branch
+        run: bash scripts/publish_branch.sh cloudflare-pages

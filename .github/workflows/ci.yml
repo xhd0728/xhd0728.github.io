@@ -37,6 +37,9 @@ jobs:
       - name: Validate generated pages and local links
         run: python3 scripts/check_site.py
 
+      - name: Exercise both publishing branches with a temporary local remote
+        run: bash scripts/test_publish_branch.sh
+
   citation:
     name: Test citation updater
     runs-on: ubuntu-24.04
@@ -56,8 +59,5 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r citation/requirements.txt
 
-      - name: Test citation updater
-        run: python -m unittest citation.test_get_citation
-
-      - name: Check Python syntax
-        run: python -m py_compile citation/get_citation.py citation/test_get_citation.py
+      - name: Test citation updates and site fallback
+        run: python -m unittest discover -s citation

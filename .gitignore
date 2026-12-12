@@ -3,6 +3,8 @@ push.sh
 *.pyc
 .cursor/
 _site/
+_stats/
+/gs_data.json
 .bundle/
 .jekyll-cache/
 .jekyll-metadata
