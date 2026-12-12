@@ -1,139 +1,122 @@
-@use "sass:color";
-
-/* Navigation used by the bilingual homepage. */
-
 .greedy-nav {
   position: relative;
-  min-width: 0;
-  background: $background-color;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+
+  @media (max-width: 430px) { font-size: 0.95rem; }
 
   a {
-    display: block;
-    margin: 0 clamp(0.45rem, 1.8vw, 1rem);
-    padding: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     color: $masthead-link-color;
     text-decoration: none;
 
-    &:hover {
-      color: $masthead-link-color-hover;
-    }
-  }
-
-  button {
-    position: absolute;
-    height: 100%;
-    right: 0;
-    padding: 0 clamp(0.4rem, 1.6vw, 0.5rem);
-    border: 0;
-    outline: none;
-    background-color: $primary-color;
-    color: #fff;
-    cursor: pointer;
+    &:hover { color: $masthead-link-color-hover; }
   }
 
   .visible-links {
-    display: table;
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 3.6vw, 30px);
+    min-width: 0;
 
-    li {
-      display: table-cell;
-      vertical-align: middle;
+    @media (max-width: $medium) { gap: clamp(12px, 3.2vw, 22px); }
 
-      &:first-child {
-        font-weight: bold;
-
-        a {
-          margin-left: 0;
-        }
-      }
-
-      &:last-child {
-        a {
-          margin-right: 0;
-        }
-      }
-    }
+    li { flex: none; }
 
     a {
       position: relative;
 
-      &:before {
+      &::before {
         content: "";
         position: absolute;
-        left: 0;
-        bottom: 0;
-        height: 4px;
-        background: color.mix(#fff, $primary-color, 50%);
+        bottom: 3px;
         width: 100%;
-        -webkit-transition: $global-transition;
-        transition: $global-transition;
-        -webkit-transform: scaleX(0);
-            -ms-transform: scaleX(0);
-                transform: scaleX(0); /* hide*/
+        height: 2px;
+        background: var(--c-primary);
+        transform: scaleX(0);
+        transition: transform 0.2s ease;
       }
 
-      &:hover:before {
-        -webkit-transform: scaleX(1);
-            -ms-transform: scaleX(1);
-                transform: scaleX(1); /* reveal*/
-      }
+      &:hover::before, &[aria-current]::before { transform: scaleX(1); }
+      &[aria-current] { color: var(--c-primary-dark); }
     }
   }
 
   .hidden-links {
     position: absolute;
-    top: 100%;
+    top: calc(100% + 0.55rem);
     right: 0;
-    margin-top: 15px;
+    max-height: calc(100vh - var(--masthead-height, 68px) - 24px);
+    max-height: calc(100dvh - var(--masthead-height, 68px) - 24px);
+    max-width: calc(100vw - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 5px;
-    border: 1px solid $border-color;
-    border-radius: $border-radius;
-    background: #fff;
-    box-shadow: 0 0 10px rgba(#000, 0.25);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-lg);
+    background: var(--c-surface);
+    box-shadow: var(--shadow-lg);
 
     a {
-      margin: 0;
-      padding: 10px 20px;
-      font-size: $type-size-5;
+      padding: 6px 18px;
+      border-radius: var(--radius-sm);
 
-      &:hover {
-        color: $masthead-link-color-hover;
-        background: color.mix(#fff, $primary-color, 75%);
+      &:hover, &:focus-visible { background: var(--c-accent-soft); }
+      &[aria-current] {
+        color: var(--c-primary-dark);
+        background: var(--c-surface-muted);
+        font-weight: 600;
       }
     }
+  }
+}
 
-    &:before {
-      content: "";
-      position: absolute;
-      top: -11px;
-      right: 10px;
-      width: 0;
-      border-style: solid;
-      border-width: 0 10px 10px;
-      border-color: $border-color transparent;
-      display: block;
-      z-index: 0;
-    }
+/* Horizontally scrollable until the overflow button is available. */
+.no-js .visible-links {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
 
-    &:after {
-      content: "";
-      position: absolute;
-      top: -10px;
-      right: 10px;
-      width: 0;
-      border-style: solid;
-      border-width: 0 10px 10px;
-      border-color: #fff transparent;
-      display: block;
-      z-index: 1;
-    }
+.greedy-nav__toggle {
+  flex: none;
+  height: 44px;
+  width: 44px;
+  padding: 0;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  background: linear-gradient(150deg, #fff, var(--c-surface-muted));
+  box-shadow: inset 0 1px 0 #fff, var(--shadow-sm);
+  color: var(--c-primary-dark);
+  cursor: pointer;
 
-    li {
-      display: block;
-      border-bottom: 1px solid $border-color;
+  &:focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 2px;
+  }
 
-      &:last-child {
-        border-bottom: none;
-      }
-    }
+  .navicon, .navicon::before, .navicon::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  .navicon { position: relative; margin: auto; }
+  .navicon::before, .navicon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .navicon::before { transform: translateY(-7px); }
+  .navicon::after { transform: translateY(7px); }
+
+  &[aria-expanded="true"] .navicon {
+    background: transparent;
+    &::before { transform: rotate(45deg); }
+    &::after { transform: rotate(-45deg); }
   }
 }

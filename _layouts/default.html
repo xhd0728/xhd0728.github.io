@@ -13,7 +13,7 @@ layout: compress
 
   <body id="top"{% if page.text_direction == "rtl" %} class="page--rtl"{% endif %}>
 
-    <a class="skip-link" tabindex="0" href="{{ page.url | relative_url }}#main-content">{% if page.lang_key == 'zh_cn' %}跳至主要内容{% else %}Skip to main content{% endif %}</a>
+    <a class="skip-link" tabindex="0" href="#main-content">{% if page.lang_key == 'zh_cn' %}跳至主要内容{% else %}Skip to main content{% endif %}</a>
 
     {% include masthead.html %}
 

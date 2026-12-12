@@ -81,9 +81,10 @@ def main():
             return
         if url.netloc and url.hostname != "xinhaidong.top":
             return
-        # The HTML <base> is the site root. CSS URLs resolve beside the CSS.
-        parent = origin.parent if origin.suffix == ".css" else root
-        target = root / unquote(url.path).lstrip("/") if url.path.startswith("/") else parent / unquote(url.path)
+        if not url.path and not url.netloc:
+            target = origin
+        else:
+            target = root / unquote(url.path).lstrip("/") if url.path.startswith("/") or url.netloc else origin.parent / unquote(url.path)
         target = target.resolve()
         if target.is_dir():
             target /= "index.html"

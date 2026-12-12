@@ -2,7 +2,7 @@
 
 ## 🔥 近期动态
 
-- *2026.11* 🎉 我们的论文 [*SEEK*](/zh_cn/#seek) 被 *Frontiers of Computer Science*（FCS）接收！
+- *2026.11* 🎉 我们的论文 [*SEEK*](#seek) 被 *Frontiers of Computer Science*（FCS）接收！
 - *2026.07* 🎉 我们正式开源了 [StaffDeck](https://github.com/OpenBMB/StaffDeck) {% include github_star_badge.html project="staffdeck" %}，一个面向企业的数字员工构建与管理平台！
 - *2026.05* 🎉 我们发布了 [PilotDeck](https://github.com/OpenBMB/PilotDeck) {% include github_star_badge.html project="pilotdeck" %}，一个以工作区为中心的开源智能体操作系统！
 - *2026.04* 🎉 我们的论文 [*MetaMem*](https://doi.org/10.18653/v1/2026.findings-acl.270) 被 ACL 2026（CCF-A）接收！

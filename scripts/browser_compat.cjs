@@ -188,6 +188,71 @@ async function run(name) {
         results.push({ engine: name, route, viewport: size, status: "pass" });
         await context.close();
       }
+    // A reader can scroll independently of a stale URL fragment. Exercise real
+    // cross-language navigations, including a news deep link and browser history.
+    for (const route of ["/", "/zh_cn/"]) {
+      const context = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        reducedMotion: "reduce",
+      });
+      const p = await context.newPage();
+      p.setDefaultTimeout(8000);
+      const other = route === "/" ? "/zh_cn/" : "/";
+      const lang = p.locator(".lang-menu__trigger");
+      const option = p.locator("a.lang-menu__option");
+      const menu = p.locator(".greedy-nav__toggle");
+      const errors = [];
+      p.on("pageerror", (error) => errors.push(error.message));
+      await p.goto(baseUrl + route + "?from=test#news");
+      await p.evaluate(() => document.fonts.ready);
+      await p.locator('.page__content a[href="#seek"]').click();
+      await p.waitForURL(baseUrl + route + "?from=test#seek");
+      await lang.click();
+      assert.equal(await option.getAttribute("href"), other + "#seek");
+      await option.click();
+      await p.waitForURL(baseUrl + other + "#seek");
+      await p.waitForFunction(() => {
+        const card = document.getElementById("seek").getBoundingClientRect();
+        return card.top >= document.querySelector(".masthead").getBoundingClientRect().bottom - 2 &&
+          card.top < innerHeight / 2;
+      });
+      await p.goBack();
+      await p.waitForURL(baseUrl + route + "?from=test#seek");
+      for (const id of ["projects", "project-pilotdeck", "publications", "metamem"]) {
+        await p.locator("#" + id).evaluate((el) => el.scrollIntoView());
+        await lang.click();
+        assert.equal(await option.getAttribute("href"), other + "#" + id);
+        assert.equal(new URL(p.url()).hash, "#seek", "Scrolling should not push history entries");
+        await p.keyboard.press("Escape");
+      }
+      await p.evaluate(() => {
+        document.querySelector(".lang-menu__trigger").click();
+        document.body.click();
+      });
+      await p.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await lang.getAttribute("aria-expanded"), "false");
+      assert.equal(await option.isVisible(), false);
+
+      // Keyboard focus follows a moved item instead of falling back to the body.
+      await menu.focus();
+      await p.keyboard.press("ArrowDown");
+      const focused = await p.evaluate(() => document.activeElement.hash);
+      await p.setViewportSize({ width: 1440, height: 900 });
+      await p.waitForFunction(() => document.querySelector(".greedy-nav__toggle").hidden);
+      assert.equal(await p.evaluate(() => document.activeElement.hash), focused);
+      await p.setViewportSize({ width: 320, height: 760 });
+      await p.waitForFunction(() => !document.querySelector(".greedy-nav__toggle").hidden);
+      assert.equal(await menu.evaluate((el) => document.activeElement === el), true);
+      await p.keyboard.press("Enter");
+      assert.equal(await p.locator(".hidden-links a").first().evaluate((el) => el === document.activeElement), true);
+      await p.keyboard.press("Escape");
+      await p.evaluate(() => window.scrollTo(0, 0));
+      await lang.click();
+      assert.equal(await option.getAttribute("href"), other);
+      assert.deepEqual(errors, []);
+      await context.close();
+      results.push({ engine: name, route, scenario: "language, deep links and resize", status: "pass" });
+    }
     // Explicit feature fallback: a full-size link works when dialog is unavailable.
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },

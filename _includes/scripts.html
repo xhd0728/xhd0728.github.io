@@ -1,5 +1,5 @@
 <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ include.asset_version }}" defer></script>
 
-<a id="back-to-top" href="{{ page.url | relative_url }}#top" title="{% if page.lang_key == 'zh_cn' %}返回顶部{% else %}Back to top{% endif %}" aria-label="{% if page.lang_key == 'zh_cn' %}返回顶部{% else %}Back to top{% endif %}">&#8679;</a>
+<a id="back-to-top" href="#top" title="{% if page.lang_key == 'zh_cn' %}返回顶部{% else %}Back to top{% endif %}" aria-label="{% if page.lang_key == 'zh_cn' %}返回顶部{% else %}Back to top{% endif %}">&#8679;</a>
 
 {% include analytics.html %}

@@ -1,0 +1,166 @@
+.masthead__lang-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  margin-inline-start: auto;
+}
+.masthead__lang-menu .lang-menu__trigger {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: auto;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: $masthead-link-color;
+  cursor: pointer;
+  font: inherit;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.masthead__lang-menu .lang-menu__trigger::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 5px 0;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.75), var(--c-accent-soft));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.masthead__lang-menu .lang-menu__trigger:hover,
+.masthead__lang-menu .lang-menu__trigger[aria-expanded="true"] {
+  color: var(--c-primary-dark);
+}
+.masthead__lang-menu .lang-menu__trigger:hover::before,
+.masthead__lang-menu .lang-menu__trigger[aria-expanded="true"]::before {
+  border-color: var(--c-border-strong);
+  background-color: var(--c-accent-soft);
+}
+.masthead__lang-menu .lang-menu__trigger:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+}
+.masthead__lang-menu .lang-menu__flag {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.masthead__lang-menu .lang-menu__flag-text {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--c-primary-dark);
+}
+.masthead__lang-menu .lang-menu__caret {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+.lang-menu__trigger[aria-expanded="true"] .lang-menu__caret {
+  transform: translateY(1px) rotate(-135deg);
+}
+.masthead__lang-menu .lang-menu__panel {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  right: 0;
+  width: max-content;
+  min-width: 10rem;
+  max-width: calc(100vw - (var(--page-gutter) * 2));
+  padding: 0.32rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: rgba(249, 252, 255, 0.96);
+  box-shadow: inset 0 1px 0 #fff, var(--shadow-lg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  max-height: calc(100dvh - var(--masthead-height, 68px) - 24px);
+  overflow-y: auto;
+}
+.masthead__lang-menu .lang-menu__option {
+  display: grid;
+  min-height: 44px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.56rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.44rem 0.56rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  box-sizing: border-box;
+  background: transparent;
+  color: var(--c-text);
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.masthead__lang-menu .lang-menu__option:hover,
+.masthead__lang-menu .lang-menu__option:focus-visible {
+  background: var(--c-accent-soft);
+  color: var(--c-primary-dark);
+}
+.masthead__lang-menu .lang-menu__option.is-current {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  background: var(--c-accent-soft);
+  border-color: transparent;
+  color: var(--c-primary-dark);
+  cursor: default;
+}
+.masthead__lang-menu .lang-menu__option-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.15rem;
+  padding: 0;
+  border-radius: 3px;
+  background: transparent;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+.masthead__lang-menu .lang-menu__option-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+.masthead__lang-menu .lang-menu__option.is-current .lang-menu__option-chip {
+  box-shadow: 0 0 0 1.5px var(--c-primary);
+}
+.masthead__lang-menu .lang-menu__option-check {
+  width: 0.33rem;
+  height: 0.62rem;
+  border-right: 2px solid var(--c-accent);
+  border-bottom: 2px solid var(--c-accent);
+  transform: rotate(40deg);
+  margin-right: 0.12rem;
+}
+
+/* A direct link remains usable while the script loads or if it fails. */
+.no-js .lang-menu__trigger,
+.no-js .lang-menu__option.is-current,
+.no-js .lang-menu__option-chip { display: none; }
+.no-js .lang-menu__panel[hidden] {
+  display: block;
+  position: static;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: none;
+}
+.no-js .lang-menu__option[href] { display: flex; }

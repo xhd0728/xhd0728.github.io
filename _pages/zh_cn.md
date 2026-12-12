@@ -10,7 +10,6 @@ schema_type: "ProfilePage"
 lang: "zh-CN"
 locale: "zh_CN"
 lang_key: "zh_cn"
-nav_locale: "zh_cn"
 excerpt: ""
 author_profile: true
 ---

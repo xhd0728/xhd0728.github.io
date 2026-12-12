@@ -1,28 +1,12 @@
-# main links links
 main:
-- title: "About Me"
-  url: "/#about-me"
-
-- title: "News"
-  url: "/#news"
-
-- title: "Projects"
-  url: "/#projects"
-
-- title: "Publications"
-  url: "/#publications"
-
-- title: "Awards"
-  url: "/#awards"
-
-- title: "Education"
-  url: "/#educations"
-
-- title: "Media Mentions"
-  url: "/#media-mentions"
-
-- title: "Internships"
-  url: "/#internships"
-
-- title: "Travelling"
-  url: "https://www.travellings.cn/plain.html"
+  - { id: about-me, en: "About Me", zh_cn: "关于我" }
+  - { id: news, en: "News", zh_cn: "近期动态" }
+  - { id: projects, en: "Projects", zh_cn: "项目" }
+  - { id: publications, en: "Publications", zh_cn: "论文" }
+  - { id: awards, en: "Awards", zh_cn: "奖项" }
+  - { id: educations, en: "Education", zh_cn: "教育经历" }
+  - { id: media-mentions, en: "Media Mentions", zh_cn: "媒体报道" }
+  - { id: internships, en: "Internships", zh_cn: "实习经历" }
+  - url: "https://www.travellings.cn/plain.html"
+    en: "Travelling"
+    zh_cn: "开往"

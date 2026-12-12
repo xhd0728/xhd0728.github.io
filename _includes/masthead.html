@@ -1,45 +1,23 @@
-<div class="masthead">
+<header class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       {% assign languages = site.data.languages.main %}
       {% assign current_lang_key = page.lang_key | default: "en" %}
       {% assign current_language = languages | where: "key", current_lang_key | first %}
-      {% if current_language == nil %}
-      {% assign current_language = languages | first %}
-      {% endif %}
-      {% assign nav_locale = page.nav_locale | default: current_language.nav_locale | default: "en" %}
-      {% assign home_label = current_language.home_label | default: "Homepage" %}
-      {% assign home_url = current_language.path | append: "#about-me" %}
-      {% assign nav_data_key = "navigation" %}
-      {% if nav_locale == "zh_cn" %}
-        {% assign nav_data_key = "navigation_zh" %}
-      {% elsif nav_locale != "en" %}
-        {% assign nav_data_key = "navigation_" | append: nav_locale %}
-      {% endif %}
-      {% assign nav_data = site.data[nav_data_key] %}
-      {% assign nav_links = nav_data.main | default: site.data.navigation.main %}
+      {% assign home_path = "" %}
+      {% unless page.lang_key %}{% assign home_path = current_language.path | relative_url %}{% endunless %}
       <nav id="site-nav" class="greedy-nav" aria-label="{% if current_lang_key == 'zh_cn' %}网站导航{% else %}Site navigation{% endif %}">
-        <button class="greedy-nav__toggle hidden" type="button" aria-label="{% if current_lang_key == 'zh_cn' %}展开导航菜单{% else %}Toggle menu{% endif %}" aria-expanded="false" aria-controls="nav-overflow">
-          <div class="navicon"></div>
-        </button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item"><a
-              href="{{ home_url }}" target="_self">{{ home_label }}</a></li>
-          {% for link in nav_links %}
-          {% assign is_external = false %}
-          {% if link.url contains 'https://' or link.url contains 'http://' %}
-            {% assign is_external = true %}
-          {% endif %}
-          {% assign localized_link_url = link.url %}
-          {% if is_external == false and link.url contains '#' %}
-            {% assign anchor_id = link.url | split: '#' | last %}
-            {% assign localized_link_url = current_language.path | append: '#' | append: anchor_id %}
-          {% endif %}
+          <li class="masthead__menu-item masthead__menu-home-item">
+            <a href="{{ home_path }}#top">{{ current_language.home_label }}</a>
+          </li>
+          {% for link in site.data.navigation.main %}
           <li class="masthead__menu-item">
-            <a
-              href="{% if is_external %}{{ link.url }}{% else %}{{ domain }}{{ localized_link_url }}{% endif %}"
-              {% if is_external %}target="_blank" rel="noopener noreferrer"{% else %}target="_self"{% endif %}
-            >{{ link.title }}</a>
+            {% if link.url %}
+            <a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link[current_lang_key] }}</a>
+            {% else %}
+            <a href="{{ home_path }}#{{ link.id }}">{{ link[current_lang_key] }}</a>
+            {% endif %}
           </li>
           {% endfor %}
         </ul>
@@ -91,8 +69,11 @@
             {% endfor %}
           </div>
         </div>
-        <ul class="hidden-links hidden" id="nav-overflow"></ul>
+        <button class="greedy-nav__toggle" hidden type="button" aria-label="{% if current_lang_key == 'zh_cn' %}导航菜单{% else %}Toggle menu{% endif %}" aria-expanded="false" aria-controls="nav-overflow">
+          <span class="navicon" aria-hidden="true"></span>
+        </button>
+        <ul class="hidden-links" id="nav-overflow" hidden></ul>
       </nav>
     </div>
   </div>
-</div>
+</header>
