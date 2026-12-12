@@ -9,47 +9,24 @@
  *
 */
 
-@import "variables";
-@import "mixins";
-@import "fonts";
-@import "academicons";
-
-@import "reset";
-@import "base";
-
-@import "utilities";
-@import "animations";
-@import "tables";
-@import "buttons";
-@import "masthead";
-@import "navigation";
-@import "language";
-
-@import "page";
-@import "sidebar";
-
-@import "vendor/font-awesome/fontawesome";
-@import "vendor/font-awesome/solid";
-@import "vendor/font-awesome/brands";
-@import "print";
+@use "fonts";
+@use "academicons";
+@use "reset";
+@use "base";
+@use "masthead";
+@use "navigation";
+@use "language";
+@use "page";
+@use "sidebar";
+@use "vendor/font-awesome/fontawesome";
+@use "lightbox";
+@use "research";
+@use "custom";
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 .anchor {
-    display: block;
-    scroll-margin-top: calc(var(--masthead-height, 68px) + 16px);
+  scroll-margin-top: calc(var(--masthead-height, 68px) + 16px);
 }
-
-/* Responsive video embeds (replaces FitVids plugin) */
-iframe[src*="youtube"],
-iframe[src*="vimeo"] {
-    aspect-ratio: 16 / 9;
-    width: 100%;
-    height: auto;
-}
-
-@import "lightbox";
-@import "research";
-@import "custom";

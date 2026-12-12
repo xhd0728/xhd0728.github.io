@@ -1,3 +1,5 @@
+@use "variables" as *;
+
 /* Native dialog enhancement; figure links remain usable without JavaScript. */
 @keyframes lightbox-in {
   from {

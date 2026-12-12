@@ -1,3 +1,5 @@
+@use "variables" as *;
+
 @use "sass:color";
 
 /* ==========================================================================
@@ -120,20 +122,6 @@ blockquote {
       content: "\2014";
       padding-right: 5px;
     }
-  }
-}
-
-/* links */
-
-a {
-  
-  &:focus {
-    @extend %tab-focus;
-  }
-
-  &:hover,
-  &:active {
-    outline: 0;
   }
 }
 
@@ -336,8 +324,4 @@ input {
 
 .btn, form button, input[type="submit"] {
   transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, color 0.2s ease-in-out;
-}
-
-.archive__item-teaser {
-  transition: box-shadow 0.2s ease-in-out;
 }

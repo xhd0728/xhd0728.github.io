@@ -156,10 +156,6 @@ sass:
   load_paths:
   - _sass
   style: compressed # http://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
-  # The minimal-mistakes theme still uses @import (Dart Sass keeps it through a
-  # long transition). Silence only that deprecation; all other warnings stay on.
-  silence_deprecations:
-  - import
 
 # Outputting
 permalink: /:categories/:title/

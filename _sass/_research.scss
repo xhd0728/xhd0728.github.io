@@ -1,3 +1,5 @@
+@use "variables" as *;
+
 /* Research cards share a two-column layout with the figure below the text on phones. */
 .paper-box {
   display: grid;
