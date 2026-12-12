@@ -28,6 +28,7 @@ class Page(HTMLParser):
         self.identities = []
         self.profile_links = []
         self.card_ids = []
+        self.icons = set()
         self.jsonld = []
         self.in_jsonld = False
         self.star_badges = []
@@ -49,6 +50,9 @@ class Page(HTMLParser):
         for candidate in attrs.get("srcset", "").split(","):
             if candidate.strip():
                 self.references.append(candidate.strip().split()[0])
+        if tag == "i":
+            self.icons.update(icon for icon in attrs.get("class", "").split()
+                              if icon.startswith(("fa-", "ai-")) and not icon.endswith("-fw"))
         if tag == "html":
             self.metadata["lang"] = attrs.get("lang")
         if tag == "a":
@@ -136,6 +140,11 @@ def main():
         for reference in re.findall(r"url\(['\"]?([^)'\"]+)", path.read_text()):
             check_reference(reference, path)
 
+    css = (root / "assets/css/main.css").read_text()
+    icons = {name for page in pages.values() for name in page.icons}
+    compiled = set(re.findall(r"\.((?:fa|ai)-[\w-]+)::?before", css))
+    assert icons == compiled, f"Rebuild icon subsets. Mismatched selectors: {icons ^ compiled}"
+
     stats = json.loads((source_root / "_data/google_scholar_stats.json").read_text())
     count = stats["citedby"]
     assert type(count) is int and count >= 0, "Invalid citation count"
@@ -221,7 +230,9 @@ def main():
             assert proof.read_bytes() == (root / proof.name).read_bytes(), "Keep verification files verbatim"
     coverage = json.loads((source_root / "assets/fonts/site-zh-coverage.json").read_text())
     assert chinese_characters(source_root) <= set(coverage["characters"]), "Rebuild the Chinese fallback after adding Chinese text"
-    font_data = (root / "assets/fonts" / coverage["file"]).read_bytes()
+    chinese_fonts = list((root / "assets/fonts").glob("site-zh-*.woff2"))
+    assert [font.name for font in chinese_fonts] == [coverage["file"]], "Remove outdated Chinese subsets"
+    font_data = chinese_fonts[0].read_bytes()
     assert font_data.startswith(b"wOF2") and hashlib.sha256(font_data).hexdigest() == coverage["sha256"], "Chinese font and coverage manifest must match"
     if errors:
         raise AssertionError("\n".join(errors))

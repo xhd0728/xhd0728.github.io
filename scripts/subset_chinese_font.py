@@ -37,7 +37,9 @@ font.save(output)
 data = output.getvalue()
 digest = hashlib.sha256(data).hexdigest()
 filename = f"site-zh-{digest[:12]}.woff2"
-(ROOT / "assets/fonts" / filename).write_bytes(data)
+directory = ROOT / "assets/fonts"
+manifest = directory / "site-zh-coverage.json"
+previous = json.loads(manifest.read_text()) if manifest.exists() else {}
 metadata = {
     "file": filename,
     "sha256": digest,
@@ -45,12 +47,19 @@ metadata = {
     "source": "https://github.com/google/fonts/tree/main/ofl/notosanssc",
     "license": "NotoSansSC-OFL.txt",
 }
-(ROOT / "assets/fonts/site-zh-coverage.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n")
 styles = ROOT / "_sass/_fonts.scss"
 css = styles.read_text()
-css = re.sub(r'url\("\.\./fonts/(?:apple/apple-sans-zh-hans|site-zh-[a-f0-9]+)\.woff2"\)', f'url("../fonts/{filename}")', css)
-css = css.replace('Apple Site Sans SC', 'Site Sans SC').replace('Simplified Chinese fallback font', 'Chinese fallback from Noto Sans SC (see assets/fonts/NotoSansSC-OFL.txt)')
+css, matches = re.subn(r'url\("\.\./fonts/site-zh-[a-f0-9]+\.woff2"\)', f'url("../fonts/{filename}")', css)
+assert matches == 1, "Expected one Noto Sans SC subset in _sass/_fonts.scss"
+(directory / filename).write_bytes(data)
+manifest.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n")
 styles.write_text(css)
-variables = ROOT / "_sass/_variables.scss"
-variables.write_text(variables.read_text().replace('Apple Site Sans SC', 'Site Sans SC'))
+
+# Retire only the previous, unmodified build product recorded in the manifest.
+old = previous.get("file", "")
+if old != filename and re.fullmatch(r"site-zh-[a-f0-9]{12}\.woff2", old):
+    stale = directory / old
+    if stale.is_file() and hashlib.sha256(stale.read_bytes()).hexdigest() == previous.get("sha256"):
+        stale.unlink()
+
 print(f"{filename}: {len(data):,} bytes, {len(characters)} characters, coverage complete")
