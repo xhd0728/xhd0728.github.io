@@ -21,7 +21,7 @@ REPOSITORIES = {
     "mmad": "Daria8976/MMAD",
     "memshot": "NEUIR/MemShot",
     "cagmamba": "User2024-xj/CAGMamba",
-    "pager": "OpenBMB/PAGER",
+    "seek": "OpenBMB/SEEK",
 }
 
 

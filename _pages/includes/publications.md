@@ -77,7 +77,7 @@ A comprehensive survey of Retrieval-Augmented Generation from an agentic perspec
 
 ### Adapting Language Models to Text Matching based Recommendation Systems
 
-**Haidong Xin**, [Sen Mei](https://scholar.google.com/citations?user=JWqmlrcAAAAJ), [Zhenghao Liu<sup>†</sup>](https://scholar.google.com/citations?user=4vrZRk0AAAAJ), [Xiaohua Li](http://faculty.neu.edu.cn/lixiaohua/zh_CN/index.htm), [Minghe Yu](http://faculty.neu.edu.cn/yuminghe/zh_CN/index.htm), [Yu Gu](https://scholar.google.com/citations?user=IDYbTZwAAAAJ), [Ge Yu](https://scholar.google.com/citations?user=HClMOmUAAAAJ)
+**Haidong Xin**, [Sen Mei](https://scholar.google.com/citations?user=JWqmlrcAAAAJ), [Zhenghao Liu<sup>†</sup>](https://scholar.google.com/citations?user=4vrZRk0AAAAJ), [Xiaohua Li](https://faculty.neu.edu.cn/lixiaohua/zh_CN/index.htm), [Minghe Yu](https://faculty.neu.edu.cn/yuminghe/zh_CN/index.htm), [Yu Gu](https://scholar.google.com/citations?user=IDYbTZwAAAAJ), [Ge Yu](https://scholar.google.com/citations?user=HClMOmUAAAAJ)
 
   
 <div align="left">
@@ -172,7 +172,7 @@ CAGMamba is a context-aware gated cross-modal Mamba network for multimodal senti
 
 <div align="left">
 {% include resource_badge.html badge="arxiv-2601-09402" url="https://arxiv.org/abs/2601.09402" title="arXiv" %}
-{% include github_star_badge.html project="pager" %}
+{% include github_star_badge.html project="seek" %}
 </div>
 
 SEEK steers LLM reasoning for RAG with internal reasoning sketches that guide iterative retrieval, organize knowledge along multiple dimensions, and lead to more accurate answers.
@@ -184,7 +184,7 @@ SEEK steers LLM reasoning for RAG with internal reasoning sketches that guide it
 
 ### Puzzle Game: Prediction and Classification of Wordle Solution Words
 
-**Haidong Xin**<sup>*†</sup>, [Fang Wu<sup>*</sup>](https://wfloveiu.github.io/), [Zhitong Zhou<sup>*</sup>](https://scholar.google.com/citations?user=aG3jVDUAAAAJ&hl=en)
+**Haidong Xin**<sup>*†</sup>, Fang Wu<sup>*</sup>, [Zhitong Zhou<sup>*</sup>](https://scholar.google.com/citations?user=aG3jVDUAAAAJ&hl=en)
 
   
 <div align="left">

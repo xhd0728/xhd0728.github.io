@@ -75,7 +75,7 @@ LISRec 从用户的历史交互中学习个性化的语义捷径，更稳定地�
 
 ### Adapting Language Models to Text Matching based Recommendation Systems
 
-**Haidong Xin**, [Sen Mei](https://scholar.google.com/citations?user=JWqmlrcAAAAJ), [Zhenghao Liu<sup>†</sup>](https://scholar.google.com/citations?user=4vrZRk0AAAAJ), [Xiaohua Li](http://faculty.neu.edu.cn/lixiaohua/zh_CN/index.htm), [Minghe Yu](http://faculty.neu.edu.cn/yuminghe/zh_CN/index.htm), [Yu Gu](https://scholar.google.com/citations?user=IDYbTZwAAAAJ), [Ge Yu](https://scholar.google.com/citations?user=HClMOmUAAAAJ)
+**Haidong Xin**, [Sen Mei](https://scholar.google.com/citations?user=JWqmlrcAAAAJ), [Zhenghao Liu<sup>†</sup>](https://scholar.google.com/citations?user=4vrZRk0AAAAJ), [Xiaohua Li](https://faculty.neu.edu.cn/lixiaohua/zh_CN/index.htm), [Minghe Yu](https://faculty.neu.edu.cn/yuminghe/zh_CN/index.htm), [Yu Gu](https://scholar.google.com/citations?user=IDYbTZwAAAAJ), [Ge Yu](https://scholar.google.com/citations?user=HClMOmUAAAAJ)
 
   
 <div align="left">
@@ -168,7 +168,7 @@ CAGMamba 提出一种上下文感知的门控 Mamba 框架，用于多模态情�
 
 <div align="left">
 {% include resource_badge.html badge="arxiv-2601-09402" url="https://arxiv.org/abs/2601.09402" title="arXiv" %}
-{% include github_star_badge.html project="pager" %}
+{% include github_star_badge.html project="seek" %}
 </div>
 
 SEEK 通过构建结构化的“认知提纲”来引导迭代检索，帮助 RAG 系统更有条理地组织多维知识，从而生成更准确的答案。
@@ -180,7 +180,7 @@ SEEK 通过构建结构化的“认知提纲”来引导迭代检索，帮助 RA
 
 ### Puzzle Game: Prediction and Classification of Wordle Solution Words
 
-**Haidong Xin**<sup>*†</sup>, [Fang Wu<sup>*</sup>](https://wfloveiu.github.io/), [Zhitong Zhou<sup>*</sup>](https://scholar.google.com/citations?user=aG3jVDUAAAAJ&hl=en)
+**Haidong Xin**<sup>*†</sup>, Fang Wu<sup>*</sup>, [Zhitong Zhou<sup>*</sup>](https://scholar.google.com/citations?user=aG3jVDUAAAAJ&hl=en)
 
   
 <div align="left">

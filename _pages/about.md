@@ -5,7 +5,7 @@ seo_title: "Haidong Xin | NLP, IR, RAG, Recommender Systems, and Multi-Agent Sys
 description: "Haidong Xin is an algorithm engineer at OpenBMB and TsinghuaNLP, working on NLP, information retrieval, RAG, recommender systems, and multi-agent systems."
 sidebar_description: "Algorithm Engineer"
 image: "/images/profile-social.jpg?v=20261017"
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-12
 schema_type: "ProfilePage"
 lang: "en"
 locale: "en_US"

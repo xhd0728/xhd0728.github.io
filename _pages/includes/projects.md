@@ -7,7 +7,7 @@
 
 ### StaffDeck: Enterprise Digital Employee Platform
 
-[ModelBest](https://modelbest.cn/), [NEU-ModelBest Data Intelligence Joint Lab](https://neuir.github.io/), [THUNLP](https://nlp.csai.tsinghua.edu.cn/), [OpenBMB](https://www.openbmb.cn/home), and [AI9Stars](https://github.com/AI9Stars)
+[ModelBest](https://modelbest.cn/), [NEU-ModelBest Data Intelligence Joint Lab](https://neuir.github.io/), [THUNLP](https://nlp.csai.tsinghua.edu.cn/), [OpenBMB](https://openbmb.cn/), and [AI9Stars](https://github.com/AI9Stars)
 
 <div align="left">
 {% include resource_badge.html badge="homepage-staffdeck" url="https://staffdeck.openbmb.cn/" title="StaffDeck homepage" %}
@@ -24,11 +24,11 @@ StaffDeck is an enterprise platform for building and managing digital employees.
 
 ### PilotDeck: A Workspace-Centric Open-Source Agent Operating System
 
-[THUNLP](https://nlp.csai.tsinghua.edu.cn/), [ModelBest](https://modelbest.cn/), [OpenBMB](https://www.openbmb.cn/), and [AI9Stars](https://github.com/AI9Stars)
+[THUNLP](https://nlp.csai.tsinghua.edu.cn/), [ModelBest](https://modelbest.cn/), [OpenBMB](https://openbmb.cn/), and [AI9Stars](https://github.com/AI9Stars)
 
 <div align="left">
-{% include resource_badge.html badge="homepage-pilotdeck" url="https://pilotdeck.openbmb.cn/" title="PilotDeck homepage" %}
-{% include resource_badge.html badge="demo-live" url="https://pilotdeck.openbmb.cn/pilotdeck.github.io/demo/p/pilotdeck-demo" title="PilotDeck live demo" %}
+{% include resource_badge.html badge="homepage-pilotdeck" url="https://pilotdeck.openbmb.cn/index.en.html" title="PilotDeck homepage" %}
+{% include resource_badge.html badge="demo-live" url="https://pilotdeck.openbmb.cn/demo/?lang=en" title="PilotDeck live demo" %}
 {% include github_star_badge.html project="pilotdeck" %}
 </div>
 
@@ -41,11 +41,11 @@ PilotDeck is an open-source agent operating system built around workspace-level 
 
 ### UltraRAG 3.0: No More "Blind-Box" Development — Every Line of Reasoning Made Explicit
 
-[THUNLP](https://nlp.csai.tsinghua.edu.cn/), [NEU-ModelBest Data Intelligence Joint Lab](https://neuir.github.io), [OpenBMB](https://www.openbmb.cn/home), and [AI9Stars](https://github.com/AI9Stars)
+[THUNLP](https://nlp.csai.tsinghua.edu.cn/), [NEU-ModelBest Data Intelligence Joint Lab](https://neuir.github.io/), [OpenBMB](https://openbmb.cn/), and [AI9Stars](https://github.com/AI9Stars)
 
 <div align="left">
 {% include resource_badge.html badge="homepage-ultrarag" url="https://ultrarag.github.io/" title="UltraRAG homepage" %}
-{% include resource_badge.html badge="docs-ultrarag" url="https://ultrarag.openbmb.cn/" title="UltraRAG documentation" %}
+{% include resource_badge.html badge="docs-ultrarag" url="https://ultrarag.openbmb.cn/pages/en/getting_started/introduction" title="UltraRAG documentation" %}
 {% include github_star_badge.html project="ultrarag" %}
 </div>
 

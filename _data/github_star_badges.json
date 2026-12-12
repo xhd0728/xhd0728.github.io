@@ -87,12 +87,12 @@
     "height": 20,
     "version": "c1a38fc6cd50"
   },
-  "pager": {
-    "repo": "OpenBMB/PAGER",
-    "image": "/images/github-stars/pager.svg",
-    "label": "Code Stars: 6",
+  "seek": {
+    "repo": "OpenBMB/SEEK",
+    "image": "/images/github-stars/seek.svg",
+    "label": "Code Stars: 7",
     "width": 108,
     "height": 20,
-    "version": "fc5150917c6e"
+    "version": "274d20601a5f"
   }
 }

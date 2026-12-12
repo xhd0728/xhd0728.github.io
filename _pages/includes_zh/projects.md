@@ -7,7 +7,7 @@
 
 ### StaffDeck：面向企业的数字员工构建与管理平台
 
-[面壁智能](https://modelbest.cn/)、[东北大学-面壁智能数据智能联合实验室](https://neuir.github.io/)、[清华大学 THUNLP 实验室](https://nlp.csai.tsinghua.edu.cn/)、[OpenBMB](https://www.openbmb.cn/home) 与 [AI9Stars](https://github.com/AI9Stars)
+[面壁智能](https://modelbest.cn/)、[东北大学-面壁智能数据智能联合实验室](https://neuir.github.io/)、[清华大学 THUNLP 实验室](https://nlp.csai.tsinghua.edu.cn/)、[OpenBMB](https://openbmb.cn/) 与 [AI9Stars](https://github.com/AI9Stars)
 
 <div align="left">
 {% include resource_badge.html badge="homepage-staffdeck" url="https://staffdeck.openbmb.cn/" title="StaffDeck 官网" %}
@@ -24,11 +24,11 @@ StaffDeck 是一套面向企业的数字员工构建与管理平台，帮助专�
 
 ### PilotDeck：以工作区为中心的开源智能体操作系统
 
-[THUNLP](https://nlp.csai.tsinghua.edu.cn/)、[ModelBest](https://modelbest.cn/)、[OpenBMB](https://www.openbmb.cn/) 与 [AI9Stars](https://github.com/AI9Stars)
+[THUNLP](https://nlp.csai.tsinghua.edu.cn/)、[ModelBest](https://modelbest.cn/)、[OpenBMB](https://openbmb.cn/) 与 [AI9Stars](https://github.com/AI9Stars)
 
 <div align="left">
-{% include resource_badge.html badge="homepage-pilotdeck" url="https://pilotdeck.openbmb.cn/" title="PilotDeck homepage" %}
-{% include resource_badge.html badge="demo-live" url="https://pilotdeck.openbmb.cn/pilotdeck.github.io/demo/p/pilotdeck-demo" title="PilotDeck live demo" %}
+{% include resource_badge.html badge="homepage-pilotdeck" url="https://pilotdeck.openbmb.cn/" title="PilotDeck 官网" %}
+{% include resource_badge.html badge="demo-live" url="https://pilotdeck.openbmb.cn/demo/?lang=zh-CN" title="PilotDeck 演示" %}
 {% include github_star_badge.html project="pilotdeck" %}
 </div>
 
@@ -41,11 +41,11 @@ PilotDeck 是一款以工作区为核心的开源智能体操作系统，面向�
 
 ### UltraRAG 3.0：告别“盲盒式”开发，让每一行推理都清晰可见
 
-[THUNLP](https://nlp.csai.tsinghua.edu.cn/)、[NEU-ModelBest数据智能联合实验室](https://neuir.github.io)、[OpenBMB](https://www.openbmb.cn/home) 与 [AI9Stars](https://github.com/AI9Stars)
+[THUNLP](https://nlp.csai.tsinghua.edu.cn/)、[NEU-ModelBest数据智能联合实验室](https://neuir.github.io/)、[OpenBMB](https://openbmb.cn/) 与 [AI9Stars](https://github.com/AI9Stars)
 
 <div align="left">
-{% include resource_badge.html badge="homepage-ultrarag" url="https://ultrarag.github.io/" title="UltraRAG homepage" %}
-{% include resource_badge.html badge="docs-ultrarag" url="https://ultrarag.openbmb.cn/" title="UltraRAG documentation" %}
+{% include resource_badge.html badge="homepage-ultrarag" url="https://ultrarag.github.io/" title="UltraRAG 官网" %}
+{% include resource_badge.html badge="docs-ultrarag" url="https://ultrarag.openbmb.cn/" title="UltraRAG 文档" %}
 {% include github_star_badge.html project="ultrarag" %}
 </div>
 
