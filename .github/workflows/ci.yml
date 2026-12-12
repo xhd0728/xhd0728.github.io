@@ -37,6 +37,9 @@ jobs:
       - name: Validate generated pages and local links
         run: python3 scripts/check_site.py
 
+      - name: Check local badge rendering and data validation
+        run: python3 -m unittest scripts.test_badges
+
       - name: Exercise both publishing branches with a temporary local remote
         run: bash scripts/test_publish_branch.sh
 

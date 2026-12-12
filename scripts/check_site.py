@@ -87,6 +87,15 @@ class Page(HTMLParser):
             self.jsonld.append(json.loads(data))
 
 
+def check_badge(root, badge):
+    url = urlsplit(badge["src"])
+    data = (root / url.path.lstrip("/")).read_bytes()
+    svg = ElementTree.fromstring(data)
+    assert svg.get("width") == badge["width"] and svg.get("height") == badge["height"] == "20", badge["src"]
+    assert url.query == "v=" + hashlib.sha256(data).hexdigest()[:12], f"Stale badge {badge['src']}"
+    return svg
+
+
 def main():
     root = Path(sys.argv[1] if len(sys.argv) > 1 else "_site").resolve()
     source_root = Path(__file__).resolve().parents[1]
@@ -167,11 +176,14 @@ def main():
         assert page.star_badges, "Restore the GitHub star badges in both languages"
         for badge in page.star_badges:
             assert re.search(r"Code Stars: \d", badge.get("alt", "")), "Star badges need readable counts"
-            assert int(badge["width"]) > 0 and int(badge["height"]) == 20, "Reserve the badge dimensions"
+            star = check_badge(root, badge)
+            repo, label = badge["alt"].split(" — ")
+            assert star.find(".//{*}a").get("href") == f"https://github.com/{repo}"
+            assert label == "Code Stars: " + star.find(".//{*}text[@id='rlink']").text
         assert page.resource_badges, "Resource links need standard badges"
         for badge in page.resource_badges:
             assert badge["href"] and badge.get("alt"), "Keep resource links accessible"
-            svg = ElementTree.parse(root / urlsplit(badge["src"]).path.lstrip("/")).getroot()
+            svg = check_badge(root, badge)
             assert svg.attrib.get("aria-label") == badge["alt"], "Badge pixels and accessible labels must agree"
             if urlsplit(badge["href"]).hostname == "doi.org":
                 assert badge["alt"] == "DOI: " + unquote(urlsplit(badge["href"]).path).lstrip("/"), "Show the complete DOI identifier"
