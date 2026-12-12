@@ -36,28 +36,8 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
-      - name: Fetch latest Google Scholar stats and badge
-        env:
-          STATS_URL: https://raw.githubusercontent.com/${{ github.repository }}/google-scholar-stats/gs_data.json
-        run: |
-          mkdir -p _data
-          curl --fail --silent --show-error --location \
-            --retry 3 --retry-all-errors \
-            "${STATS_URL}?run=${GITHUB_RUN_ID}" \
-            --output _data/google_scholar_stats.json
-
-          CITATIONS="$(ruby -rjson -e '
-            stats = JSON.parse(File.read(ARGV.fetch(0)))
-            citedby = stats["citedby"]
-            abort "Invalid Google Scholar citation count" unless citedby.is_a?(Integer) && citedby >= 0
-            print citedby
-          ' _data/google_scholar_stats.json)"
-
-          echo "Building site with ${CITATIONS} Google Scholar citations."
-          curl --fail --silent --show-error --location \
-            --retry 3 --retry-all-errors \
-            "https://img.shields.io/badge/citations-${CITATIONS}-9cf?logo=Google%20Scholar&labelColor=f6f6f6" \
-            --output images/google-scholar-citations.svg
+      - name: Import the last verified Google Scholar count
+        run: python3 -m citation.prepare_site
 
       - name: Refresh GitHub star badges
         run: python3 scripts/update_github_star_badges.py

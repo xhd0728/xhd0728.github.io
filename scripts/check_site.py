@@ -10,7 +10,7 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 from xml.etree import ElementTree
 from site_text import chinese_characters
 
@@ -31,6 +31,8 @@ class Page(HTMLParser):
         self.jsonld = []
         self.in_jsonld = False
         self.star_badges = []
+        self.scholar_badges = []
+        self.scholar_url = None
         self.resource_badges = []
         self.resource_href = None
         self.feed(path.read_text())
@@ -51,12 +53,16 @@ class Page(HTMLParser):
             self.metadata["lang"] = attrs.get("lang")
         if tag == "a":
             self.resource_href = attrs.get("href") if "resource-badge" in attrs.get("class", "").split() else None
+            if attrs.get("data-resource") == "scholar":
+                self.scholar_url = attrs.get("href")
             if attrs.get("itemprop") == "sameAs":
                 self.profile_links.append(attrs["href"])
         if "paper-box" in attrs.get("class", "").split():
             self.card_ids.append(attrs["id"])
         if tag == "img" and "/images/github-stars/" in attrs.get("src", ""):
             self.star_badges.append(attrs)
+        if tag == "img" and "scholar-badge__img" in attrs.get("class", "").split():
+            self.scholar_badges.append(attrs)
         if tag == "img" and "/images/resource-badges/" in attrs.get("src", ""):
             self.resource_badges.append({**attrs, "href": self.resource_href})
         if tag == "meta":
@@ -83,6 +89,7 @@ class Page(HTMLParser):
 
 def main():
     root = Path(sys.argv[1] if len(sys.argv) > 1 else "_site").resolve()
+    source_root = Path(__file__).resolve().parents[1]
     assert (root / "index.html").is_file(), "Build the site first"
     pages = {path: Page(path) for path in root.rglob("*.html")}
     errors = []
@@ -120,6 +127,13 @@ def main():
         for reference in re.findall(r"url\(['\"]?([^)'\"]+)", path.read_text()):
             check_reference(reference, path)
 
+    stats = json.loads((source_root / "_data/google_scholar_stats.json").read_text())
+    count = stats["citedby"]
+    assert type(count) is int and count >= 0, "Invalid citation count"
+    citation_svg = ElementTree.parse(root / "images/google-scholar-citations.svg").getroot()
+    assert citation_svg.get("data-scholar-id") == stats["user_id"]
+    assert citation_svg.get("aria-label") == f"citations: {count}"
+    assert [node.text for node in citation_svg.findall(".//{*}text")] == ["citations", str(count)]
     for route, lang in [("index.html", "en"), ("zh_cn/index.html", "zh-CN")]:
         page = pages[root / route]
         expected_url = HOMES[lang]
@@ -133,6 +147,12 @@ def main():
         assert profile["@type"] == "ProfilePage" and profile["url"] == expected_url
         assert profile["mainEntity"]["@type"] == "Person"
         assert page.profile_links == page.identities == profile["mainEntity"]["sameAs"]
+        assert page.scholar_url in page.identities
+        assert parse_qs(urlsplit(page.scholar_url).query)["user"] == [stats["user_id"]]
+        scholar, = page.scholar_badges
+        assert scholar["alt"] == f"Google Scholar citations: {count}"
+        assert scholar["src"] == f"/images/google-scholar-citations.svg?v={count}"
+        assert scholar["width"] == citation_svg.get("width") and scholar["height"] == "20"
         assert any(urlsplit(ref).path == "/assets/js/analytics.js" for ref in page.references)
         assert len(re.findall(r"<h1[ >]", (root / route).read_text())) == 1, "Use a single primary heading"
         text = (root / route).read_text()
@@ -182,7 +202,6 @@ def main():
         assert not (root / asset).exists(), f"Do not publish {asset}"
     for font in (root / "assets/fonts").iterdir():
         assert font.suffix in {".woff2", ".txt"}, f"Unexpected font asset {font.name}"
-    source_root = Path(__file__).resolve().parents[1]
     for pattern in ("google*.html", "baidu_verify_*.html"):
         for proof in source_root.glob(pattern):
             assert proof.read_bytes() == (root / proof.name).read_bytes(), "Keep verification files verbatim"
