@@ -198,14 +198,15 @@ def extract_first_int(text: str | None) -> int | None:
 
 
 def coerce_int(value: object) -> int | None:
+    """Parse a count without turning negative, fractional or error strings into counts."""
     if isinstance(value, bool) or value is None:
         return None
     if isinstance(value, int):
-        return value
+        return value if value >= 0 else None
     if isinstance(value, float):
-        return int(value) if value.is_integer() else None
-    if isinstance(value, str):
-        return extract_first_int(value)
+        return int(value) if value.is_integer() and value >= 0 else None
+    if isinstance(value, str) and re.fullmatch(r"(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)", value.strip()):
+        return int(value.replace(",", ""))
     return None
 
 
@@ -259,17 +260,15 @@ def validate_payload(payload: object, user_id: str) -> dict[str, object]:
     if not isinstance(payload, dict):
         raise ScholarFetchError("stats payload is not a JSON object.")
 
-    if "citedby" not in payload or "publications" not in payload:
-        raise ScholarFetchError("stats payload is missing required keys.")
+    count = payload.get("citedby")
+    if type(count) is not int or count < 0:
+        raise ScholarFetchError("stats payload needs a non-negative integer citation count.")
 
-    if not isinstance(payload["publications"], dict):
+    if not isinstance(payload.get("publications"), dict):
         raise ScholarFetchError("stats payload has an invalid publications field.")
 
-    payload_user_id = str(payload.get("user_id") or "")
-    if payload_user_id and payload_user_id != user_id:
-        raise ScholarFetchError(
-            f"stats payload user id mismatch: expected {user_id}, got {payload_user_id}"
-        )
+    if payload.get("user_id") != user_id:
+        raise ScholarFetchError(f"stats payload user id mismatch: expected {user_id}.")
 
     return payload
 
@@ -356,18 +355,28 @@ def parse_serpapi_metrics(payload: dict[str, object]) -> dict[str, int | None]:
         raise ScholarFetchError("SerpApi response did not contain the citation metrics table.")
 
     metrics = {key: None for pair in PROFILE_METRIC_KEYS for key in pair}
-    for row, (all_key, five_year_key) in zip(table, PROFILE_METRIC_KEYS):
+    # English keys are stable even if the API reorders the table. Localized
+    # tables can translate the metric names as well as the "since_YEAR" field.
+    keys = dict(zip(("citations", "h_index", "i10_index"), PROFILE_METRIC_KEYS))
+    params = payload.get("search_parameters")
+    localized = isinstance(params, dict) and params.get("hl", "en") != "en"
+    for index, row in enumerate(table):
         if not isinstance(row, dict):
             continue
-        values = next((value for value in row.values() if isinstance(value, dict)), None)
-        if values is None:
+        name = next((key for key in row if key in keys), None)
+        if name is None and localized and index < len(PROFILE_METRIC_KEYS) and len(row) == 1:
+            name = next(iter(row))
+            keys[name] = PROFILE_METRIC_KEYS[index]
+        if name is None or not isinstance(row[name], dict):
             continue
+        values = row[name]
+        all_key, five_year_key = keys[name]
         metrics[all_key] = coerce_int(values.get("all"))
         metrics[five_year_key] = next(
             (
                 parsed
                 for key, value in values.items()
-                if key != "all" and (parsed := coerce_int(value)) is not None
+                if re.search(r"_\d{4}$", key) and (parsed := coerce_int(value)) is not None
             ),
             None,
         )
@@ -457,7 +466,7 @@ def collect_serpapi_stats(
         if isinstance(search_parameters, dict)
         else ""
     )
-    if response_author_id and response_author_id != user_id:
+    if response_author_id != user_id:
         raise ScholarFetchError("SerpApi response contained a different Scholar author id.")
 
     author = response.get("author")
@@ -475,7 +484,7 @@ def collect_serpapi_stats(
         publications=parse_serpapi_publications(response),
         source_backend="serpapi-google-scholar-author",
     )
-    return LiveFetchResult(payload=payload)
+    return LiveFetchResult(payload=payload, partial_publications=not payload["publications"])
 
 
 def warm_up_google_scholar(
@@ -559,8 +568,8 @@ def parse_author_metrics(soup) -> dict[str, int | None]:
     for row_index, (all_key, five_year_key) in enumerate(PROFILE_METRIC_KEYS):
         if row_index >= len(rows):
             break
-        metrics[all_key] = extract_first_int(rows[row_index][1])
-        metrics[five_year_key] = extract_first_int(rows[row_index][2])
+        metrics[all_key] = coerce_int(rows[row_index][1])
+        metrics[five_year_key] = coerce_int(rows[row_index][2])
 
     return metrics
 
@@ -655,6 +664,7 @@ def collect_stats(
         page_publications = parse_publications_on_page(soup)
         if not page_publications:
             if page_index == 0:
+                partial_publications = True
                 warnings.append("Google Scholar profile page did not contain publication rows.")
             break
 
@@ -669,6 +679,9 @@ def collect_stats(
             break
 
         cstart += len(page_publications)
+        if page_index + 1 == max_pages:
+            partial_publications = True
+            break
         sleep_with_jitter(min_delay=min_delay, max_delay=max_delay)
 
     if metrics.get("citedby") is None:
@@ -691,9 +704,11 @@ def collect_stats(
 
 def load_fallback_payload_from_file(fallback_file: str, user_id: str) -> dict[str, object]:
     path = Path(fallback_file)
-    if not path.exists():
-        raise ScholarFetchError(f"fallback file does not exist: {path}")
-    payload = validate_payload(json.loads(path.read_text(encoding="utf-8")), user_id=user_id)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ScholarFetchError(f"cannot read fallback stats from {path}: {exc}") from exc
+    payload = validate_payload(data, user_id=user_id)
     return mark_fallback_payload(payload, source_backend="fallback-file")
 
 
@@ -708,7 +723,7 @@ def load_fallback_payload_from_url(
         response.raise_for_status()
         payload = response.json()
     except Exception as exc:
-        raise ScholarFetchError(f"failed to load fallback stats from {fallback_url}: {exc}") from exc
+        raise ScholarFetchError(f"failed to load fallback stats ({type(exc).__name__}).") from exc
     return mark_fallback_payload(
         validate_payload(payload, user_id=user_id),
         source_backend="fallback-url",
@@ -759,13 +774,12 @@ def merge_live_payload_with_fallback(
     live_payload: dict[str, object],
     fallback_payload: dict[str, object],
 ) -> dict[str, object]:
-    merged = dict(fallback_payload)
-    merged.update(live_payload)
+    merged = dict(live_payload)
 
     merged_publications = dict(fallback_payload.get("publications") or {})
     merged_publications.update(live_payload.get("publications") or {})
     merged["publications"] = merged_publications
-    merged["source_backend"] = "direct-html+cached-publications"
+    merged["source_backend"] = f"{live_payload['source_backend']}+cached-publications"
     return merged
 
 
@@ -823,20 +837,21 @@ def main() -> int:
                     ) from direct_error
                 raise
 
-        payload = result.payload
+        payload = validate_payload(result.payload, args.user_id)
+        for warning in result.warnings:
+            print(f"warning: {warning}", file=sys.stderr)
         if result.partial_publications and (args.fallback_file or args.fallback_url):
-            fallback_payload = load_fallback_payload(
-                fallback_file=args.fallback_file,
-                fallback_url=args.fallback_url,
-                timeout=args.timeout,
-                user_id=args.user_id,
-            )
-            payload = merge_live_payload_with_fallback(
-                live_payload=payload,
-                fallback_payload=fallback_payload,
-            )
-            for warning in result.warnings:
-                print(f"warning: {warning}", file=sys.stderr)
+            try:
+                fallback_payload = load_fallback_payload(
+                    fallback_file=args.fallback_file,
+                    fallback_url=args.fallback_url,
+                    timeout=args.timeout,
+                    user_id=args.user_id,
+                )
+            except ScholarFetchError as exc:
+                print(f"warning: using live totals with partial publications: {exc}", file=sys.stderr)
+            else:
+                payload = merge_live_payload_with_fallback(payload, fallback_payload)
     except ScholarFetchError as exc:
         if not args.fallback_file and not args.fallback_url:
             print(f"error: {exc}", file=sys.stderr)

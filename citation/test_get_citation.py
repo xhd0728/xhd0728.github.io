@@ -1,18 +1,71 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 from citation.get_citation import (
+    LiveFetchResult,
     ScholarFetchError,
     build_payload,
     collect_serpapi_stats,
     extract_serpapi_remaining_credits,
+    load_fallback_payload,
+    main,
     mark_fallback_payload,
+    merge_live_payload_with_fallback,
     parse_serpapi_metrics,
     parse_serpapi_publications,
+    validate_payload,
 )
 
 
 class CitationPayloadTests(unittest.TestCase):
+    def test_ignores_invalid_or_unidentified_counts(self):
+        base = {"user_id": "owner", "citedby": 0, "publications": {}}
+        self.assertEqual(validate_payload(base, "owner")["citedby"], 0)
+        for change in ({"user_id": None}, {"user_id": "another"}, {"publications": []},
+                       {"citedby": False}, {"citedby": -1}, {"citedby": "10"}, {"citedby": 3.5}):
+            with self.subTest(change=change), self.assertRaises(ScholarFetchError):
+                validate_payload({**base, **change}, "owner")
+
+    @patch("citation.get_citation.load_fallback_payload_from_url")
+    def test_unreadable_cache_tries_next_source(self, load_url):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "old.json"
+            path.write_text("{")
+            data = load_fallback_payload(fallback_file=str(path), fallback_url="https://example.org",
+                                         timeout=5, user_id="owner")
+        self.assertIs(data, load_url.return_value)
+
+    def test_merge_reuses_only_missing_publications(self):
+        old = {"publications": {"old": {}, "same": {"num_citations": 1}}, "citedby": 15}
+        live = {"publications": {"same": {"num_citations": 2}}, "citedby": 16,
+                "source_backend": "serpapi-google-scholar-author"}
+        merged = merge_live_payload_with_fallback(live, mark_fallback_payload(old, source_backend="fallback-file"))
+        self.assertEqual(merged["citedby"], 16)
+        self.assertEqual(merged["publications"], {"old": {}, "same": {"num_citations": 2}})
+        self.assertNotIn("fallback_used_at", merged)
+        self.assertEqual(merged["source_backend"], "serpapi-google-scholar-author+cached-publications")
+
+    @patch.dict("os.environ", {}, clear=True)
+    @patch("citation.get_citation.collect_stats")
+    def test_partial_live_total_survives_missing_cache_and_full_fallback_fails_ci(self, collect):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "data.json"
+            previous = Path(directory) / "previous.json"
+            live = {"user_id": "owner", "citedby": 12, "publications": {}, "source_backend": "direct-html"}
+            collect.return_value = LiveFetchResult(live, partial_publications=True)
+            argv = ["updater", "--user-id", "owner", "--output", str(output),
+                    "--fallback-file", str(previous), "--fail-on-fallback"]
+            with patch("sys.argv", argv), patch("sys.stderr"):
+                self.assertEqual(main(), 0)
+                self.assertEqual(json.loads(output.read_text()), live)
+                previous.write_text(output.read_text())
+                collect.side_effect = ScholarFetchError("offline")
+                self.assertEqual(main(), 2)
+                self.assertEqual(json.loads(output.read_text())["source_backend"], "fallback-file")
+
     @patch("citation.get_citation.utc_now_iso", return_value="2026-07-14T04:18:03Z")
     def test_live_payload_records_fetch_time(self, _mock_now):
         payload = build_payload(
@@ -96,6 +149,22 @@ class SerpApiTests(unittest.TestCase):
         self.assertEqual(metrics["citedby5y"], 72)
         self.assertEqual(publications["example"]["num_citations"], 12)
         self.assertEqual(publications["example"]["year"], 2026)
+
+    def test_reordered_metrics_and_localized_names(self):
+        table = self.api_payload["cited_by"]["table"]
+        table.reverse()
+        self.assertEqual(parse_serpapi_metrics(self.api_payload)["citedby"], 72)
+        self.api_payload["search_parameters"]["hl"] = "fr"
+        table[:] = [{"citations": {"all": "1,230", "depuis_2022": 95}},
+                    {"indice_h": {"all": 6}}, {"indice_i10": {"all": 3}}]
+        metrics = parse_serpapi_metrics(self.api_payload)
+        self.assertEqual((metrics["citedby"], metrics["citedby5y"], metrics["hindex"]), (1230, 95, 6))
+
+    def test_bad_totals_are_not_partial_numbers(self):
+        for value in (-1, "-1", "1.5", "HTTP 503", True):
+            self.api_payload["cited_by"]["table"][0]["citations"]["all"] = value
+            with self.subTest(value=value), self.assertRaises(ScholarFetchError):
+                parse_serpapi_metrics(self.api_payload)
 
     @patch("citation.get_citation.utc_now_iso", return_value="2026-07-18T04:00:00Z")
     @patch("citation.get_citation.create_session")
