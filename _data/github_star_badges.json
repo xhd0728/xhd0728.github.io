@@ -2,50 +2,50 @@
   "staffdeck": {
     "repo": "OpenBMB/StaffDeck",
     "image": "/images/github-stars/staffdeck.svg",
-    "label": "Code Stars: 2k",
-    "width": 114,
+    "label": "Code Stars: 2.5k",
+    "width": 122,
     "height": 20,
-    "version": "7daddd44801c"
+    "version": "a944154d32b6"
   },
   "pilotdeck": {
     "repo": "OpenBMB/PilotDeck",
     "image": "/images/github-stars/pilotdeck.svg",
-    "label": "Code Stars: 4.8k",
+    "label": "Code Stars: 5.1k",
     "width": 122,
     "height": 20,
-    "version": "26c269e079d7"
+    "version": "32c0e0dc3540"
   },
   "ultrarag": {
     "repo": "OpenBMB/UltraRAG",
     "image": "/images/github-stars/ultrarag.svg",
-    "label": "Code Stars: 5.7k",
+    "label": "Code Stars: 5.8k",
     "width": 122,
     "height": 20,
-    "version": "0e7080c2e559"
+    "version": "643adbfa9eb3"
   },
   "heu-icicles": {
     "repo": "HEUOpenResource/heu-icicles",
     "image": "/images/github-stars/heu-icicles.svg",
-    "label": "Code Stars: 416",
+    "label": "Code Stars: 439",
     "width": 120,
     "height": 20,
-    "version": "34901435e612"
+    "version": "99aa0c67eede"
   },
   "t2mem": {
     "repo": "OpenBMB/T2Mem",
     "image": "/images/github-stars/t2mem.svg",
-    "label": "Code Stars: 4",
+    "label": "Code Stars: 5",
     "width": 108,
     "height": 20,
-    "version": "1b7d7eabd23a"
+    "version": "68ea0bc6e60b"
   },
   "metamem": {
     "repo": "OpenBMB/MetaMem",
     "image": "/images/github-stars/metamem.svg",
-    "label": "Code Stars: 48",
+    "label": "Code Stars: 51",
     "width": 114,
     "height": 20,
-    "version": "c524143ed327"
+    "version": "e210f299aadc"
   },
   "lisrec": {
     "repo": "NEUIR/LISRec",
@@ -74,10 +74,10 @@
   "memshot": {
     "repo": "NEUIR/MemShot",
     "image": "/images/github-stars/memshot.svg",
-    "label": "Code Stars: 5",
+    "label": "Code Stars: 6",
     "width": 108,
     "height": 20,
-    "version": "345a80d208ad"
+    "version": "326bf37571e9"
   },
   "cagmamba": {
     "repo": "User2024-xj/CAGMamba",
