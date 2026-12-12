@@ -1,2 +1,4 @@
 {%- assign star_badge = site.data.github_star_badges[include.project] -%}
+{%- if include.suffix -%}<span class="badge-with-suffix">{%- endif -%}
 <a class="github-star-badge" data-resource="github" data-project="{{ include.project }}" href="https://github.com/{{ star_badge.repo }}" aria-label="{{ star_badge.repo }} — {{ star_badge.label }}"><img src="{{ star_badge.image | relative_url }}?v={{ star_badge.version }}" width="{{ star_badge.width }}" height="{{ star_badge.height }}" alt="{{ star_badge.repo }} — {{ star_badge.label }}" loading="lazy" decoding="async"></a>
+{%- if include.suffix -%}{{ include.suffix }}</span>{%- endif -%}

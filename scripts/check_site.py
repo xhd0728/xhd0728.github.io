@@ -156,6 +156,8 @@ def main():
         assert any(urlsplit(ref).path == "/assets/js/analytics.js" for ref in page.references)
         assert len(re.findall(r"<h1[ >]", (root / route).read_text())) == 1, "Use a single primary heading"
         text = (root / route).read_text()
+        assert text.count('<p class="intro-copy">') == 2, "Keep both introduction paragraphs styled"
+        assert text.count('class="inline-logo-link"') == 3, "Keep the introductory lab links"
         assert text.count("<h3 id=\"test-time-memory-construction\">") == 1, "New paper must appear once"
         assert "https://arxiv.org/abs/2610.13348" in text
         assert "https://github.com/OpenBMB/T2Mem" in text

@@ -1,0 +1,23 @@
+qylab:
+  en: Qiyuan Lab
+  zh_cn: 启元实验室
+  url: https://qiyuanzp.zhiye.com/
+  image: qylab.webp
+  small: qylab-200.webp
+  width: 400
+  height: 70
+modelbest:
+  en: ModelBest
+  zh_cn: 面壁智能
+  url: https://modelbest.cn/
+  image: modelbest.svg
+  width: 194
+  height: 48
+thunlp:
+  en: TsinghuaNLP
+  zh_cn: 清华大学自然语言处理实验室
+  url: https://nlp.csai.tsinghua.edu.cn/
+  image: thunlp.webp
+  small: thunlp-200.webp
+  width: 400
+  height: 78

@@ -1,3 +1,6 @@
 {%- include scholar_metrics.html -%}
 {%- assign scholar_badge_src = "/images/google-scholar-citations.svg" | relative_url -%}
-<span class="scholar-badge-inline">&nbsp;<a class="scholar-badge" data-resource="scholar" href="{{ site.author.links.scholar.url | escape }}" aria-label="Google Scholar citations: {{ scholar_citations }}"><img class="scholar-badge__img" src="{{ scholar_badge_src }}?v={{ scholar_citations }}" width="{{ scholar_width }}" height="20" alt="Google Scholar citations: {{ scholar_citations }}" decoding="async"></a></span>
+{%- capture scholar_badge -%}
+<span class="scholar-badge-inline">&nbsp;<a class="scholar-badge" data-resource="scholar" href="{{ site.author.links.scholar.url | escape }}" aria-label="Google Scholar citations: {{ scholar_citations }}"><img class="scholar-badge__img" src="{{ scholar_badge_src }}?v={{ scholar_citations }}" width="{{ scholar_width }}" height="20" alt="Google Scholar citations: {{ scholar_citations }}" decoding="async"></a>{{ include.suffix }}</span>
+{%- endcapture -%}
+{{- scholar_badge -}}

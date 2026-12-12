@@ -57,7 +57,7 @@
 
 /* Keep short author names together, with wrapping allowed for long affiliations. */
 .paper-box:not([id^="project-"]) .paper-box-text p:first-of-type {
-  a, strong { display: inline-block; max-width: 100%; }
+  a, strong { white-space: nowrap; }
 }
 
 .paper-box-image {
@@ -103,7 +103,7 @@
 }
 
 /* Use the HTML dimensions to reserve space even before lazy SVGs are fetched. */
-.scholar-badge-inline { white-space: nowrap; }
+.scholar-badge-inline, .badge-with-suffix { white-space: nowrap; }
 .scholar-badge, .github-star-badge, .resource-badge {
   display: inline-flex;
   align-items: center;

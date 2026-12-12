@@ -35,11 +35,7 @@ author:
   avatar: "/images/android-chrome-512x512.webp?v=20261017"
   bio: "辛海东"
   job_title: "Algorithm Engineer"
-  affiliations:
-  - name: "ModelBest"
-    url: "https://modelbest.cn/"
-  - name: "TsinghuaNLP"
-    url: "https://nlp.csai.tsinghua.edu.cn/"
+  affiliations: [modelbest, thunlp]
   location: "Beijing, China"
   location_zh: "中国，北京"
   email: "hdxin2002@gmail.com"

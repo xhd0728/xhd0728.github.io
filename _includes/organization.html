@@ -1,0 +1,3 @@
+{%- assign org = site.data.organizations[include.id] -%}
+{%- assign image_dir = "/images/intro/" | relative_url -%}
+<span class="inline-organization"><a class="inline-logo-link" href="{{ org.url | escape }}"><span>{{ org[page.lang_key] | escape }}</span><img class="inline-logo" src="{{ image_dir }}{{ org.image }}" width="{{ org.width }}" height="{{ org.height }}"{% if org.small %} srcset="{{ image_dir }}{{ org.small }} 200w, {{ image_dir }}{{ org.image }} 400w" sizes="5.65rem"{% endif %} alt=""></a>{{ include.suffix }}</span>

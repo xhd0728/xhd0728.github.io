@@ -234,6 +234,11 @@ body {
     text-justify: inter-character;
   }
 }
+.inline-organization {
+  display: inline-flex;
+  align-items: baseline;
+  max-width: 100%;
+}
 .page__content .inline-logo-link {
   color: var(--c-primary);
   display: inline-flex;
