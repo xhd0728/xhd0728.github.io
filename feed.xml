@@ -1,1 +1,60 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://xinhaidong.top/feed.xml" rel="self" type="application/atom+xml" /><link href="https://xinhaidong.top/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-12T00:30:44+08:00</updated><id>https://xinhaidong.top/feed.xml</id><title type="html">Haidong Xin</title><subtitle>Algorithm Engineer at OpenBMB and TsinghuaNLP. Researching in NLP, IR, RAG, RecSys, and Multi-agent Systems.</subtitle><author><name>Haidong Xin</name><email>hdxin2002@gmail.com</email></author></feed>
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <id>https://xinhaidong.top/feed.xml</id>
+  <title>Haidong Xin — News</title>
+  <updated>2026-12-12T00:00:00+08:00</updated>
+  <link rel="self" href="https://xinhaidong.top/feed.xml"/>
+  <link rel="alternate" href="https://xinhaidong.top/"/>
+  <author><name>Haidong Xin</name></author>
+  
+  
+  
+  <entry xml:lang="zh-CN">
+    <id>https://xinhaidong.top/zh_cn/#news</id>
+    <title>Haidong Xin — 近期动态</title>
+    <updated>2026-12-12T00:00:00+08:00</updated>
+    <link href="https://xinhaidong.top/zh_cn/#news" rel="alternate"/>
+    <content type="html" xml:base="https://xinhaidong.top/zh_cn/">
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;em&gt;2026.11&lt;/em&gt; 🎉 我们的论文 &lt;a href=&quot;#seek&quot;&gt;&lt;em&gt;SEEK&lt;/em&gt;&lt;/a&gt; 被 &lt;em&gt;Frontiers of Computer Science&lt;/em&gt;（FCS）接收！&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2026.07&lt;/em&gt; 🎉 我们正式开源了 &lt;a href=&quot;https://github.com/OpenBMB/StaffDeck&quot;&gt;StaffDeck&lt;/a&gt; &lt;span class=&quot;badge-with-suffix&quot;&gt;&lt;a class=&quot;github-star-badge&quot; data-resource=&quot;github&quot; data-project=&quot;staffdeck&quot; href=&quot;https://github.com/OpenBMB/StaffDeck&quot; aria-label=&quot;OpenBMB/StaffDeck — Code Stars: 2.5k&quot;&gt;&lt;img src=&quot;/images/github-stars/staffdeck.svg?v=a944154d32b6&quot; width=&quot;122&quot; height=&quot;20&quot; alt=&quot;OpenBMB/StaffDeck — Code Stars: 2.5k&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;，&lt;/span&gt;一个面向企业的数字员工构建与管理平台！&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2026.05&lt;/em&gt; 🎉 我们发布了 &lt;a href=&quot;https://github.com/OpenBMB/PilotDeck&quot;&gt;PilotDeck&lt;/a&gt; &lt;span class=&quot;badge-with-suffix&quot;&gt;&lt;a class=&quot;github-star-badge&quot; data-resource=&quot;github&quot; data-project=&quot;pilotdeck&quot; href=&quot;https://github.com/OpenBMB/PilotDeck&quot; aria-label=&quot;OpenBMB/PilotDeck — Code Stars: 5.1k&quot;&gt;&lt;img src=&quot;/images/github-stars/pilotdeck.svg?v=32c0e0dc3540&quot; width=&quot;122&quot; height=&quot;20&quot; alt=&quot;OpenBMB/PilotDeck — Code Stars: 5.1k&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;，&lt;/span&gt;一个以工作区为中心的开源智能体操作系统！&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2026.04&lt;/em&gt; 🎉 我们的论文 &lt;a href=&quot;https://doi.org/10.18653/v1/2026.findings-acl.270&quot;&gt;&lt;em&gt;MetaMem&lt;/em&gt;&lt;/a&gt; 被 ACL 2026（CCF-A）接收！&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2026.02&lt;/em&gt; 🎉 我们的论文 &lt;a href=&quot;https://doi.org/10.1016/j.aiopen.2026.02.002&quot;&gt;&lt;em&gt;Knowledge Intensive Agents&lt;/em&gt;&lt;/a&gt; 被 AI Open（IF=14.8）接收！&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2026.01&lt;/em&gt; 🎉 &lt;a href=&quot;https://github.com/OpenBMB/UltraRAG&quot;&gt;UltraRAG v3&lt;/a&gt; &lt;a class=&quot;github-star-badge&quot; data-resource=&quot;github&quot; data-project=&quot;ultrarag&quot; href=&quot;https://github.com/OpenBMB/UltraRAG&quot; aria-label=&quot;OpenBMB/UltraRAG — Code Stars: 5.8k&quot;&gt;&lt;img src=&quot;/images/github-stars/ultrarag.svg?v=643adbfa9eb3&quot; width=&quot;122&quot; height=&quot;20&quot; alt=&quot;OpenBMB/UltraRAG — Code Stars: 5.8k&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt; 冲上了 &lt;a href=&quot;https://trendshift.io/repositories/18747&quot;&gt;&lt;span style=&quot;color:#b42318;font-weight:bold&quot;&gt;GitHub Trending 第 2 名&lt;/span&gt;&lt;/a&gt;！&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2026.01&lt;/em&gt; 🎉 我们发布了 &lt;a href=&quot;https://github.com/OpenBMB/UltraRAG/releases/tag/v0.3.0&quot;&gt;UltraRAG v3&lt;/a&gt; &lt;span class=&quot;badge-with-suffix&quot;&gt;&lt;a class=&quot;github-star-badge&quot; data-resource=&quot;github&quot; data-project=&quot;ultrarag&quot; href=&quot;https://github.com/OpenBMB/UltraRAG&quot; aria-label=&quot;OpenBMB/UltraRAG — Code Stars: 5.8k&quot;&gt;&lt;img src=&quot;/images/github-stars/ultrarag.svg?v=643adbfa9eb3&quot; width=&quot;122&quot; height=&quot;20&quot; alt=&quot;OpenBMB/UltraRAG — Code Stars: 5.8k&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;，&lt;/span&gt;让推理流程的每一步都清晰可见！&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2025.11&lt;/em&gt; 🎉 我们的论文 &lt;a href=&quot;https://doi.org/10.1145/3770854.3780337&quot;&gt;&lt;em&gt;LISRec&lt;/em&gt;&lt;/a&gt; 被 KDD 2026（CCF-A）接收！&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2025.08&lt;/em&gt; 🎉 我们的论文 &lt;a href=&quot;https://doi.org/10.18653/v1/2025.findings-emnlp.12&quot;&gt;&lt;em&gt;LLMsPark&lt;/em&gt;&lt;/a&gt; 被 EMNLP 2025（CCF-B）接收！&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2024.04&lt;/em&gt; 🎉 我们发布了 &lt;a href=&quot;https://github.com/HEUOpenResource/heu-icicles&quot;&gt;heu-icicles&lt;/a&gt; &lt;span class=&quot;badge-with-suffix&quot;&gt;&lt;a class=&quot;github-star-badge&quot; data-resource=&quot;github&quot; data-project=&quot;heu-icicles&quot; href=&quot;https://github.com/HEUOpenResource/heu-icicles&quot; aria-label=&quot;HEUOpenResource/heu-icicles — Code Stars: 439&quot;&gt;&lt;img src=&quot;/images/github-stars/heu-icicles.svg?v=99aa0c67eede&quot; width=&quot;120&quot; height=&quot;20&quot; alt=&quot;HEUOpenResource/heu-icicles — Code Stars: 439&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;，&lt;/span&gt;这是一个哈尔滨工程大学课程指南与资源共享平台。&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2024.02&lt;/em&gt; 🎉 我们的论文 &lt;a href=&quot;https://doi.org/10.63317/4s5pfq3wxzuq&quot;&gt;&lt;em&gt;MMAD&lt;/em&gt;&lt;/a&gt; 被 COLING 2024（CCF-B）接收！&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+  </entry>
+  
+  
+  
+  <entry xml:lang="en">
+    <id>https://xinhaidong.top/#news</id>
+    <title>Haidong Xin — News</title>
+    <updated>2026-12-12T00:00:00+08:00</updated>
+    <link href="https://xinhaidong.top/#news" rel="alternate"/>
+    <content type="html" xml:base="https://xinhaidong.top/">
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;em&gt;2026.11&lt;/em&gt; 🎉 Our paper &lt;a href=&quot;#seek&quot;&gt;&lt;em&gt;SEEK&lt;/em&gt;&lt;/a&gt; has been accepted by &lt;em&gt;Frontiers of Computer Science&lt;/em&gt; (FCS)!&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2026.07&lt;/em&gt; 🎉 We open-sourced &lt;a href=&quot;https://github.com/OpenBMB/StaffDeck&quot;&gt;StaffDeck&lt;/a&gt; &lt;span class=&quot;badge-with-suffix&quot;&gt;&lt;a class=&quot;github-star-badge&quot; data-resource=&quot;github&quot; data-project=&quot;staffdeck&quot; href=&quot;https://github.com/OpenBMB/StaffDeck&quot; aria-label=&quot;OpenBMB/StaffDeck — Code Stars: 2.5k&quot;&gt;&lt;img src=&quot;/images/github-stars/staffdeck.svg?v=a944154d32b6&quot; width=&quot;122&quot; height=&quot;20&quot; alt=&quot;OpenBMB/StaffDeck — Code Stars: 2.5k&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;,&lt;/span&gt; an enterprise digital employee platform!&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2026.05&lt;/em&gt; 🎉 We released &lt;a href=&quot;https://github.com/OpenBMB/PilotDeck&quot;&gt;PilotDeck&lt;/a&gt; &lt;span class=&quot;badge-with-suffix&quot;&gt;&lt;a class=&quot;github-star-badge&quot; data-resource=&quot;github&quot; data-project=&quot;pilotdeck&quot; href=&quot;https://github.com/OpenBMB/PilotDeck&quot; aria-label=&quot;OpenBMB/PilotDeck — Code Stars: 5.1k&quot;&gt;&lt;img src=&quot;/images/github-stars/pilotdeck.svg?v=32c0e0dc3540&quot; width=&quot;122&quot; height=&quot;20&quot; alt=&quot;OpenBMB/PilotDeck — Code Stars: 5.1k&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;,&lt;/span&gt; a workspace-centric open-source agent operating system!&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2026.04&lt;/em&gt; 🎉 Our paper &lt;a href=&quot;https://doi.org/10.18653/v1/2026.findings-acl.270&quot;&gt;&lt;em&gt;MetaMem&lt;/em&gt;&lt;/a&gt; has been accepted at ACL 2026 (CCF-A)!&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2026.02&lt;/em&gt; 🎉 Our paper &lt;a href=&quot;https://doi.org/10.1016/j.aiopen.2026.02.002&quot;&gt;&lt;em&gt;Knowledge Intensive Agents&lt;/em&gt;&lt;/a&gt; has been accepted by AI Open (IF=14.8)!&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2026.01&lt;/em&gt; 🎉 &lt;a href=&quot;https://github.com/OpenBMB/UltraRAG&quot;&gt;UltraRAG v3&lt;/a&gt; &lt;a class=&quot;github-star-badge&quot; data-resource=&quot;github&quot; data-project=&quot;ultrarag&quot; href=&quot;https://github.com/OpenBMB/UltraRAG&quot; aria-label=&quot;OpenBMB/UltraRAG — Code Stars: 5.8k&quot;&gt;&lt;img src=&quot;/images/github-stars/ultrarag.svg?v=643adbfa9eb3&quot; width=&quot;122&quot; height=&quot;20&quot; alt=&quot;OpenBMB/UltraRAG — Code Stars: 5.8k&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt; reached &lt;a href=&quot;https://trendshift.io/repositories/18747&quot;&gt;&lt;span style=&quot;color:#b42318;font-weight:bold&quot;&gt;#2 on GitHub Trending&lt;/span&gt;&lt;/a&gt;!&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2026.01&lt;/em&gt; 🎉 We released &lt;a href=&quot;https://github.com/OpenBMB/UltraRAG/releases/tag/v0.3.0&quot;&gt;UltraRAG v3&lt;/a&gt; &lt;span class=&quot;badge-with-suffix&quot;&gt;&lt;a class=&quot;github-star-badge&quot; data-resource=&quot;github&quot; data-project=&quot;ultrarag&quot; href=&quot;https://github.com/OpenBMB/UltraRAG&quot; aria-label=&quot;OpenBMB/UltraRAG — Code Stars: 5.8k&quot;&gt;&lt;img src=&quot;/images/github-stars/ultrarag.svg?v=643adbfa9eb3&quot; width=&quot;122&quot; height=&quot;20&quot; alt=&quot;OpenBMB/UltraRAG — Code Stars: 5.8k&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;,&lt;/span&gt; making every step of the reasoning workflow visible!&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2025.11&lt;/em&gt; 🎉 Our paper &lt;a href=&quot;https://doi.org/10.1145/3770854.3780337&quot;&gt;&lt;em&gt;LISRec&lt;/em&gt;&lt;/a&gt; has been accepted at KDD 2026 (CCF-A)!&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2025.08&lt;/em&gt; 🎉 Our paper &lt;a href=&quot;https://doi.org/10.18653/v1/2025.findings-emnlp.12&quot;&gt;&lt;em&gt;LLMsPark&lt;/em&gt;&lt;/a&gt; has been accepted at EMNLP 2025 (CCF-B)!&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2024.04&lt;/em&gt; 🎉 We released &lt;a href=&quot;https://github.com/HEUOpenResource/heu-icicles&quot;&gt;heu-icicles&lt;/a&gt; &lt;span class=&quot;badge-with-suffix&quot;&gt;&lt;a class=&quot;github-star-badge&quot; data-resource=&quot;github&quot; data-project=&quot;heu-icicles&quot; href=&quot;https://github.com/HEUOpenResource/heu-icicles&quot; aria-label=&quot;HEUOpenResource/heu-icicles — Code Stars: 439&quot;&gt;&lt;img src=&quot;/images/github-stars/heu-icicles.svg?v=99aa0c67eede&quot; width=&quot;120&quot; height=&quot;20&quot; alt=&quot;HEUOpenResource/heu-icicles — Code Stars: 439&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;,&lt;/span&gt; an HEU course guide and resource-sharing platform.&lt;/li&gt;
+  &lt;li&gt;&lt;em&gt;2024.02&lt;/em&gt; 🎉 Our paper &lt;a href=&quot;https://doi.org/10.63317/4s5pfq3wxzuq&quot;&gt;&lt;em&gt;MMAD&lt;/em&gt;&lt;/a&gt; has been accepted at COLING 2024 (CCF-B)!&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+  </entry>
+  
+</feed>
