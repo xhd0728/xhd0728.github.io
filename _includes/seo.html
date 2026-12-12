@@ -56,7 +56,7 @@
 {% if og_type == "profile" %}
 <meta property="profile:first_name" content="{{ site.author.given_name | default: site.author.name }}">
 <meta property="profile:last_name" content="{{ site.author.family_name }}">
-{% if site.author.github %}<meta property="profile:username" content="{{ site.author.github }}">{% endif %}
+{% if site.author.links.github.url %}<meta property="profile:username" content="{{ site.author.links.github.url | split: "/" | last }}">{% endif %}
 {% endif %}
 
 <meta name="twitter:card" content="summary">
@@ -74,9 +74,9 @@
   <meta name="twitter:creator" content="@{{ site.author.twitter | replace: "@", "" }}">
 {% endif %}
 
-{% if site.social and site.social.links %}
-  {% for social_link in site.social.links %}
-<link rel="me" href="{{ social_link }}">
+{% if site.author.links %}
+  {% for social_link in site.author.links %}
+<link rel="me" href="{{ social_link[1].url | escape }}">
   {% endfor %}
 {% endif %}
 
@@ -142,11 +142,11 @@
     "homeLocation": {
       "@type": "Place",
       "name": {{ site.author.location | jsonify }}
-    }{% endif %}{% if site.author.orcid %},
+    }{% endif %}{% if site.author.links.orcid.url %},
     "identifier": {
       "@type": "PropertyValue",
       "propertyID": "ORCID",
-      "value": {{ site.author.orcid | jsonify }}
+      "value": {{ site.author.links.orcid.url | jsonify }}
     }{% endif %},
     "alumniOf": [
       { "@type": "CollegeOrUniversity", "name": "Harbin Engineering University" },
@@ -158,10 +158,10 @@
       "Retrieval-Augmented Generation",
       "Recommender Systems",
       "Multi-Agent Systems"
-    ]{% if site.social and site.social.links %},
+    ]{% if site.author.links %},
     "sameAs": [
-      {% for social_link in site.social.links %}
-      {{ social_link | jsonify }}{% unless forloop.last %},{% endunless %}
+      {% for social_link in site.author.links %}
+      {{ social_link[1].url | jsonify }}{% unless forloop.last %},{% endunless %}
       {% endfor %}
     ]{% endif %}
   }{% endif %}

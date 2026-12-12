@@ -12,7 +12,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
-source = "\n".join(
+source = (ROOT / "_config.yml").read_text() + "\n".join(
     path.read_text()
     for directory in ("_includes", "_pages")
     for path in (ROOT / directory).rglob("*")

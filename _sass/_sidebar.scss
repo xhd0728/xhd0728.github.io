@@ -1,324 +1,133 @@
-/* ==========================================================================
-   SIDEBAR
-   ========================================================================== */
-
-/*
-   Default
-   ========================================================================== */
-
+/* One profile and set of links for the desktop sidebar and compact header. */
 .sidebar {
   margin-bottom: 1em;
 
-  @media (min-width: $large) {
+  @media (min-width: $large) and (min-height: 761px) {
     position: sticky;
-    top: 4em;
+    top: calc(var(--masthead-height, 68px) + 16px);
     align-self: start;
-    opacity: 1;
-    transition: opacity 0.2s ease-in-out;
-
-    &:hover {
-      opacity: 1;
-    }
-  }
-
-  h2, h3, h4, h5, h6 {
-    margin-bottom: 0;
-    font-family: $sans-serif-narrow;
-  }
-
-  h3, h4 {
-    font-size: $type-size-5;
-  }
-
-  p, li {
-    font-family: $sans-serif;
-    font-size: $type-size-6;
-    line-height: 1.5;
-  }
-
-  img {
-    width: 100%;
   }
 }
 
-.sidebar__right {
-  margin-bottom: 1em;
-
-  @media (min-width: $large) {
-    position: relative;
-    float: right;
-    width: $right-sidebar-width-narrow;
-    z-index: 10;
-  }
-
-  @media (min-width: $x-large) {
-    width: $right-sidebar-width;
-  }
-}
-
-/*
-   Author profile and links
-   ========================================================================== */
-.profile_box{
-  display: flex;
-  justify-content: flex-start;
-  align-content: flex-start;
+.profile_box {
+  display: grid;
+  grid-template-columns: clamp(72px, 22vw, 88px) minmax(0, 1fr);
   align-items: center;
+  column-gap: clamp(0.7rem, 2.6vw, 0.95rem);
+  row-gap: clamp(0.65rem, 2.4vw, 0.85rem);
 
   @media (min-width: $large) {
     display: block;
-  }
-
-  @media (max-width: ($large - 1px)) {
-    display: grid;
-    grid-template-columns: clamp(72px, 22vw, 88px) minmax(0, 1fr);
-    align-items: center;
-    column-gap: clamp(0.7rem, 2.6vw, 0.95rem);
-    row-gap: clamp(0.65rem, 2.4vw, 0.85rem);
   }
 }
 
-.author__avatar {
-  display: table-cell;
-  vertical-align: top;
-  width: 75px;
+.author__avatar img {
+  display: block;
+  width: 100%;
+  max-width: 175px;
+  height: auto;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--c-border);
 
-  @media (min-width: $large) {
-    display: block;
-    width: auto;
-    height: auto;
-  }
-
-  @media (max-width: ($large - 1px)) {
-    width: clamp(72px, 22vw, 88px);
-  }
-
-  img {
-    max-width: 175px;
-    min-width: 0;
-    border-radius: 50%;
-
-    @media (min-width: $large) {
-      padding: 5px;
-      border: 1px solid $border-color;
-    }
-
-    @media (max-width: ($large - 1px)) {
-      width: 100%;
-    }
-  }
-}
-
-.author__content {
-  display: table-cell;
-  vertical-align: top;
-  padding-left: 10px;
-  min-width: 120px;
-  line-height: 1;
-
-  @media (min-width: $large) {
-    display: block;
-    width: 100%;
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  @media (max-width: ($large - 1px)) {
-    min-width: 0;
-    padding-left: 0;
-  }
+  @media (min-width: $large) { padding: 5px; }
 }
 
 .author__name {
   margin: 0;
+  color: var(--c-text);
+  font-size: clamp(1.2rem, 4.6vw, 1.45rem);
+  letter-spacing: 0.01em;
 
   @media (min-width: $large) {
-    margin-top: 10px;
-    margin-bottom: 10px;
-  }
-}
-
-.sidebar .author__name {
-  font-family: $sans-serif;
-  font-size: $type-size-4;
-
-  @media (min-width: $medium) {
     font-size: $type-size-3;
-  }
-
-  @media (max-width: ($large - 1px)) {
-    font-size: clamp(1.2rem, 4.6vw, 1.45rem);
+    margin: 10px 0;
   }
 }
 
 .author__bio {
   margin: 0;
-
-  @media (min-width: $large) {
-    margin-top: 10px;
-    margin-bottom: 20px;
-  }
+  color: var(--c-text-muted);
+  font-weight: 500;
 }
 
-.author__urls-wrapper {
-  position: relative;
-  display: table-cell;
-  vertical-align: middle;
-  font-family: $sans-serif;
-  z-index: 10;
-  margin-left: auto;
-  cursor: pointer;
-
-  li:last-child {
-    a {
-      margin-bottom: 0;
-    }
-  }
+.author__details {
+  display: none;
 
   @media (min-width: $large) {
     display: block;
-  }
-
-  @media (max-width: ($large - 1px)) {
-    display: block;
-    width: 100%;
-    margin-left: 0;
-    grid-column: 1 / -1;
-    cursor: default;
-  }
-
-  button {
-    margin-bottom: 0;
-    width: 120px;
-    padding: 0.5em;
-    @media (min-width: $large) {
-      display: none;
-    }
+    margin-top: 20px;
+    p { margin-bottom: 6px; }
+    p:first-child { margin-bottom: 1em; }
   }
 }
 
 .author__urls {
-  display: none;
-  position: absolute;
-  right: 0;
-  margin-top: 15px;
-  padding: 10px;
-  list-style-type: none;
-  border: 1px solid $border-color;
-  border-radius: $border-radius;
-  background: #fff;
-  z-index: -1;
-  box-shadow: 0 0 10px rgba(#000, 0.25);
-  cursor: default;
-
-  @media (min-width: $large) {
-    display: block;
-    position: relative;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  @media (max-width: ($large - 1px)) {
-    display: none !important;
-    position: static !important;
-    inset: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    max-height: 0 !important;
-    overflow: hidden !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-
-  &:before {
-    display: block;
-    content: "";
-    position: absolute;
-    top: -11px;
-    left: calc(50% - 10px);
-    width: 0;
-    border-style: solid;
-    border-width: 0 10px 10px;
-    border-color: $border-color transparent;
-    z-index: 0;
-
-    @media (min-width: $large) {
-      display: none;
-    }
-  }
-
-  &:after {
-    display: block;
-    content: "";
-    position: absolute;
-    top: -10px;
-    left: calc(50% - 10px);
-    width: 0;
-    border-style: solid;
-    border-width: 0 10px 10px;
-    border-color: #fff transparent;
-    z-index: 1;
-
-    @media (min-width: $large) {
-      display: none;
-    }
-  }
-
-  li {
-    white-space: nowrap;
-  }
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-column: 1 / -1;
 
   a {
-    display: block;
-    margin-bottom: 5px;
-    padding-right: 5px;
-    padding-top: 2px;
-    padding-bottom: 2px;
-    color: inherit;
-    font-size: $type-size-5;
-    text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-}
-
-.author__urls_sm{
-  padding: .25em;
-  font-size: 1.75em;
-  display: block;
-  position: relative;
-  z-index: 1;
-  a {
+    display: flex;
+    align-items: center;
+    gap: 4px;
     color: inherit;
     text-decoration: none;
-    &:hover {
-      text-decoration: underline;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--c-primary-dark);
+      background-color: var(--c-accent-soft);
     }
   }
+
   @media (min-width: $large) {
-    display: none;
+    a {
+      min-height: 33px;
+      width: fit-content;
+      padding: 2px 5px;
+      margin-left: -5px;
+    }
   }
 
   @media (max-width: ($large - 1px)) {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.4rem 0.55rem;
+    gap: clamp(4px, 1.5vw, 6px);
     width: 100%;
-    padding: 0;
-    font-size: 1.45em;
-    line-height: 1;
+    margin-inline: auto;
 
     a {
-      margin: 0;
+      width: 44px;
+      height: 44px;
+      justify-content: center;
+      border: 1px solid var(--c-border);
+      border-radius: 10px;
+      background: linear-gradient(150deg, #fff, var(--c-surface-muted));
+      box-shadow: inset 0 1px 0 #fff, var(--shadow-sm);
+      font-size: 1.2rem;
+      line-height: 1;
     }
+
+    a:hover, a:focus-visible { background: var(--c-accent-soft); }
+
+    /* Keep the link text available to assistive technology. */
+    a span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 363px) {
+    /* Balance two rows when seven touch targets no longer fit. */
+    max-width: 200px;
   }
 }
