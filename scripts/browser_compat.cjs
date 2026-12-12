@@ -1,26 +1,10 @@
 /* Keyboard navigation, history, short viewports and native feature fallbacks. */
-const { chromium, webkit, firefox } = require(
-  process.env.PLAYWRIGHT_MODULE || "playwright",
-);
-const assert = require("node:assert/strict"),
-  fs = require("fs");
-const chrome = process.env.CHROMIUM_EXECUTABLE;
-const baseUrl = process.env.SITE_URL || "http://127.0.0.1:4173";
-assert(
-  ["127.0.0.1", "localhost", "[::1]"].includes(new URL(baseUrl).hostname),
-  "Use a local preview",
-);
-const reportDir =
-  process.env.REPORT_DIR ||
-  fs.mkdtempSync(
-    require("path").join(require("os").tmpdir(), "homepage-compat-"),
-  );
-fs.mkdirSync(reportDir, { recursive: true });
+const assert = require("node:assert/strict");
+const { baseUrl, reportDir, launch, localContext, runSuite } = require("./browser_helpers.cjs");
 const results = [];
+
 async function run(name) {
-  const browser = await { chromium, webkit, firefox }[name].launch(
-    name === "chromium" && chrome ? { executablePath: chrome } : {},
-  );
+  const browser = await launch(name);
   try {
     for (const route of ["/", "/zh_cn/"])
       for (const size of [
@@ -29,7 +13,7 @@ async function run(name) {
         { width: 1366, height: 640 },
         { width: 844, height: 390 },
       ]) {
-        const context = await browser.newContext({
+        const context = await localContext(browser, {
           viewport: size,
           reducedMotion: "reduce",
         });
@@ -191,7 +175,7 @@ async function run(name) {
     // A reader can scroll independently of a stale URL fragment. Exercise real
     // cross-language navigations, including a news deep link and browser history.
     for (const route of ["/", "/zh_cn/"]) {
-      const context = await browser.newContext({
+      const context = await localContext(browser, {
         viewport: { width: 390, height: 844 },
         reducedMotion: "reduce",
       });
@@ -255,7 +239,7 @@ async function run(name) {
     }
     // A missing image should leave an exit and a working next preview.
     {
-      const context = await browser.newContext({
+      const context = await localContext(browser, {
         viewport: { width: 320, height: 568 },
         reducedMotion: "reduce",
       });
@@ -295,7 +279,7 @@ async function run(name) {
       await context.close();
     }
     // Explicit feature fallback: a full-size link works when dialog is unavailable.
-    const context = await browser.newContext({
+    const context = await localContext(browser, {
       viewport: { width: 390, height: 844 },
       reducedMotion: "reduce",
     });
@@ -324,22 +308,4 @@ async function run(name) {
     await browser.close();
   }
 }
-(async () => {
-  for (const name of process.argv.slice(2).length
-    ? process.argv.slice(2)
-    : ["chromium", "webkit", "firefox"]) {
-    await run(name);
-    console.log(name, "compatibility passed");
-  }
-  fs.writeFileSync(
-    require("path").join(reportDir, "compat-results.json"),
-    JSON.stringify(results, null, 2),
-  );
-})().catch((e) => {
-  console.error(e);
-  fs.writeFileSync(
-    require("path").join(reportDir, "compat-results.json"),
-    JSON.stringify({ completed: results, error: String(e) }, null, 2),
-  );
-  process.exit(1);
-});
+runSuite("compat", run, results);

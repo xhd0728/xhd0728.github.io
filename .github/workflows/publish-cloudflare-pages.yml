@@ -53,5 +53,8 @@ jobs:
       - name: Validate generated site
         run: python3 scripts/check_site.py
 
+      - name: Check browser behavior and accessibility
+        uses: ./.github/actions/check-browser
+
       - name: Publish changed files to the Pages branch
         run: bash scripts/publish_branch.sh cloudflare-pages

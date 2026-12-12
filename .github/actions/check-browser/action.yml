@@ -1,0 +1,19 @@
+name: Check production pages in Chromium
+description: Check responsive layouts, accessibility, interactions and offline analytics.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: "22"
+        cache: npm
+
+    - name: Install locked browser test dependencies
+      shell: bash
+      run: |
+        npm ci --ignore-scripts --no-audit --no-fund
+        npx --no-install playwright install --with-deps --only-shell chromium
+
+    - name: Run against an ephemeral loopback server
+      shell: bash
+      run: npm test -- chromium

@@ -1,5 +1,5 @@
 /* Serve the real production HTML and local JS in memory. Never hit a live provider. */
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
+const { launch } = require("./browser_helpers.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -90,7 +90,7 @@ async function test(browser, { origin = site, route = "/", privacy, prerender = 
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await launch("chromium");
   try {
     const cases = [
       {}, { route: "/zh_cn/" }, { prerender: true }, { route: "/404.html" },

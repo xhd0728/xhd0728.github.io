@@ -1,41 +1,18 @@
-/* Run against a production build served locally. Optional dependency: playwright. */
-const { chromium, webkit, firefox } = require(
-  process.env.PLAYWRIGHT_MODULE || "playwright",
-);
-const fs = require("fs");
+/* Run against a production build served locally. */
 const assert = require("node:assert/strict");
-const engines = { chromium, webkit, firefox },
-  results = [];
-const baseUrl = process.env.SITE_URL || "http://127.0.0.1:4173";
-assert(
-  ["127.0.0.1", "localhost", "[::1]"].includes(new URL(baseUrl).hostname),
-  "Use a local preview",
-);
-const reportDir =
-  process.env.REPORT_DIR ||
-  fs.mkdtempSync(
-    require("path").join(require("os").tmpdir(), "homepage-smoke-"),
-  );
-fs.mkdirSync(reportDir, { recursive: true });
-const chrome = process.env.CHROMIUM_EXECUTABLE;
+const { baseUrl, reportDir, launch, localContext, runSuite } = require("./browser_helpers.cjs");
+const results = [];
+
 async function testEngine(name) {
-  const browser = await engines[name].launch(
-    name === "chromium" && chrome ? { executablePath: chrome } : {},
-  );
+  const browser = await launch(name);
   try {
     for (const route of ["/", "/zh_cn/"])
       for (const width of [320, 390, 768, 924, 925, 1024, 1440, 1920]) {
-        const context = await browser.newContext({
+        const context = await localContext(browser, {
           viewport: { width, height: 900 },
           reducedMotion: "reduce",
           deviceScaleFactor: width === 390 ? 2 : 1,
         });
-        // Exercise the entire first-party experience with every third-party request unavailable.
-        await context.route("**/*", (r) =>
-          new URL(r.request().url()).hostname === new URL(baseUrl).hostname
-            ? r.continue()
-            : r.abort(),
-        );
         const page = await context.newPage(),
           errors = [];
         page.on("pageerror", (e) => errors.push(e.message));
@@ -216,7 +193,7 @@ async function testEngine(name) {
       }
     // Progressive enhancement: no JavaScript, both languages and all section links remain available.
     for (const route of ["/", "/zh_cn/"]) {
-      const context = await browser.newContext({
+      const context = await localContext(browser, {
         javaScriptEnabled: false,
         viewport: { width: 320, height: 900 },
       });
@@ -250,22 +227,4 @@ async function testEngine(name) {
     await browser.close();
   }
 }
-(async () => {
-  for (const name of process.argv.slice(2).length
-    ? process.argv.slice(2)
-    : ["chromium", "webkit", "firefox"]) {
-    await testEngine(name);
-    console.log(name, "passed");
-  }
-  fs.writeFileSync(
-    require("path").join(reportDir, "browser-results.json"),
-    JSON.stringify(results, null, 2),
-  );
-})().catch((e) => {
-  console.error(e);
-  fs.writeFileSync(
-    require("path").join(reportDir, "browser-results.json"),
-    JSON.stringify({ completed: results, error: String(e) }, null, 2),
-  );
-  process.exit(1);
-});
+runSuite("browser", testEngine, results);

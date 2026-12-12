@@ -1,0 +1,11 @@
+{
+  "name": "haidong-homepage-checks",
+  "private": true,
+  "scripts": {
+    "test": "python3 scripts/test_browser.py"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.66.0"
+  }
+}

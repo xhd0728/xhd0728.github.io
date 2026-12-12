@@ -17,11 +17,15 @@ jobs:
   site:
     name: Build Jekyll site
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      BUNDLE_FROZEN: "true"
 
     steps:
       - name: Check out source
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
@@ -37,6 +41,9 @@ jobs:
       - name: Validate generated pages and local links
         run: python3 scripts/check_site.py
 
+      - name: Check browser behavior and accessibility
+        uses: ./.github/actions/check-browser
+
       - name: Check local badge rendering and data validation
         run: python3 -m unittest scripts.test_badges
 
@@ -51,6 +58,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v7
