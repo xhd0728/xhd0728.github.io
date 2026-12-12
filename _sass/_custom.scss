@@ -49,13 +49,18 @@ body {
   color: var(--c-text-body);
 }
 
-/* ===== Back-to-top button ===== */
+/* Keep the floating control out of the last lines of content. */
+@media screen and (max-width: 1399px) {
+  .js #main:not(.main--full) { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+}
+
 #back-to-top {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  text-decoration: none;
   background: var(--c-primary);
   color: #fff;
   border: none;
@@ -63,7 +68,7 @@ body {
   cursor: pointer;
   font-size: 16px;
   display: none;
-  z-index: 999;
+  z-index: 10;
   box-shadow: 0 4px 14px rgba(74, 110, 139, 0.28);
   transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease;
   opacity: 0;
@@ -420,13 +425,42 @@ body { overflow-wrap: break-word; }
 .skip-link:focus { transform: none; color: #fff; }
 #main-content { scroll-margin-top: calc(var(--masthead-height, 68px) + 16px); }
 #main.main--full { grid-template-columns: minmax(0, 1fr); }
-#back-to-top {
-  width: 44px;
-  height: 44px;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  text-decoration: none;
+
+.missing-page {
+  max-width: 34rem;
+  margin: clamp(1.25rem, 12vh, 7rem) auto;
+  text-align: center;
+
+  h1 {
+    font-size: clamp(3rem, 12vw, 4.5rem);
+    margin: 0 0 0.4em;
+    color: var(--c-primary-dark);
+  }
+
+  p { color: var(--c-text-muted); text-wrap: balance; }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 10.5rem;
+    margin: 0;
+    border-radius: var(--radius-md);
+    background: var(--c-primary);
+
+    &:hover, &:focus-visible { background: var(--c-primary-dark); }
+  }
 }
+
 @media print {
   .masthead, #back-to-top, .skip-link { display: none !important; }
   .paper-box { content-visibility: visible; break-inside: avoid; box-shadow: none; }

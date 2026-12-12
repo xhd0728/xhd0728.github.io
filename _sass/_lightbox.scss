@@ -20,7 +20,7 @@
   overscroll-behavior: contain;
 }
 .lightbox-dialog[open] {
-  animation: lightbox-in 0.18s ease both;
+  animation: lightbox-in 0.18s ease;
 }
 .lightbox-dialog.is-closing {
   opacity: 0;
@@ -29,7 +29,7 @@
 .lightbox-dialog::backdrop {
   background: rgba(12, 20, 28, 0.94);
 }
-.lightbox-img {
+.lightbox-img:not([hidden]) {
   display: block;
   margin: auto;
   width: auto;

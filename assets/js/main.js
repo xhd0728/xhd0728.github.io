@@ -205,12 +205,12 @@
   }
 
   function initLightbox() {
-    var links = document.querySelectorAll(".paper-image-link");
+    const links = document.querySelectorAll(".paper-image-link");
     if (!links.length) return;
-    var dialog = document.createElement("dialog");
+    const dialog = document.createElement("dialog");
     // Keep native full-size links in browsers without dialog support.
     if (typeof dialog.showModal !== "function") return;
-    var zh = document.documentElement.lang === "zh-CN";
+    const zh = document.documentElement.lang === "zh-CN";
     dialog.className = "lightbox-dialog";
     dialog.setAttribute("aria-label", zh ? "图片预览" : "Image preview");
     dialog.innerHTML =
@@ -223,35 +223,37 @@
       (zh ? "查看原图" : "Open full size") +
       "</a></div>";
     document.body.appendChild(dialog);
-    var img = dialog.querySelector(".lightbox-img");
-    var status = dialog.querySelector(".lightbox-status");
-    var closeBtn = dialog.querySelector(".lightbox-close");
-    var caption = dialog.querySelector(".lightbox-caption span");
-    var original = dialog.querySelector(".lightbox-caption a");
-    original.href = links[0].href;
-    var previousFocus = null;
-    var closingTimer = null;
-    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const img = dialog.querySelector(".lightbox-img");
+    const status = dialog.querySelector(".lightbox-status");
+    const closeBtn = dialog.querySelector(".lightbox-close");
+    const caption = dialog.querySelector(".lightbox-caption span");
+    const original = dialog.querySelector(".lightbox-caption a");
+    let previousFocus = null;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     img.addEventListener("load", function () {
+      img.hidden = false;
       status.hidden = true;
     });
     img.addEventListener("error", function () {
+      if (!img.hasAttribute("src")) return;
+      img.hidden = true;
       status.hidden = false;
       status.textContent = zh
         ? "图片暂时无法加载，可尝试打开原图。"
         : "Image unavailable. Try opening the full-size image.";
     });
     function open(link) {
-      if (closingTimer) window.clearTimeout(closingTimer);
+      if (dialog.open) return;
       dialog.classList.remove("is-closing");
       previousFocus = link;
-      var preview = link.querySelector("img");
-      var description = preview ? preview.alt : "";
+      const preview = link.querySelector("img");
+      const description = preview ? preview.alt : "";
       caption.textContent = description;
       original.href = link.href;
       status.hidden = false;
       status.textContent = zh ? "正在加载图片…" : "Loading image…";
+      img.hidden = true;
       img.alt = description;
       img.src = link.href;
       dialog.showModal();
@@ -264,9 +266,7 @@
         return;
       }
       dialog.classList.add("is-closing");
-      closingTimer = window.setTimeout(function () {
-        dialog.close();
-      }, 180);
+      window.setTimeout(() => dialog.close(), 180);
     }
     links.forEach(function (link) {
       link.setAttribute("role", "button");
@@ -293,33 +293,32 @@
       close();
     });
     dialog.addEventListener("close", function () {
+      // A second image may already be open when this queued event arrives.
+      if (dialog.open) return;
       dialog.classList.remove("is-closing");
       document.body.classList.remove("lightbox-open");
       img.removeAttribute("src");
       img.alt = "";
-      closingTimer = null;
       if (previousFocus) previousFocus.focus({ preventScroll: true });
     });
   }
 
   function initBackToTop() {
-    var link = document.getElementById("back-to-top");
+    const link = document.getElementById("back-to-top");
     if (!link) return;
-    var scheduled = false;
+    const wide = window.matchMedia("(min-width: 1400px)");
+    let previousY = scrollY;
     function update() {
-      link.classList.toggle("visible", window.scrollY > 300);
-      scheduled = false;
+      // On smaller screens reveal the control on the way up and at the end,
+      // keeping it clear of text and paper links during normal reading.
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+      const show = wide.matches || atEnd || scrollY < previousY || link.matches(":focus-visible");
+      link.classList.toggle("visible", scrollY > 300 && show);
+      previousY = scrollY;
     }
-    window.addEventListener(
-      "scroll",
-      function () {
-        if (!scheduled) {
-          scheduled = true;
-          window.requestAnimationFrame(update);
-        }
-      },
-      { passive: true },
-    );
+    const schedule = onFrame(update);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     window.addEventListener("pageshow", update);
     update();
   }

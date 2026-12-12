@@ -12,11 +12,12 @@ author_profile: false
 analytics: false
 ---
 
-<div class="page__content" style="text-align:center; padding:3rem 1rem;">
-  <h1 style="font-size:4rem; margin-bottom:0.25rem; border-bottom:none;">404</h1>
-  <p style="font-size:1.1rem; color:var(--c-text-muted);">Sorry, the page you are looking for doesn't exist or has been moved.</p>
-  <p style="margin-top:1.5rem;">
-    <a class="btn btn--primary" href="{{ '/' | relative_url }}">Back to Homepage</a>
-    <a class="btn" href="{{ '/zh_cn/' | relative_url }}">返回中文主页</a>
-  </p>
+<div class="missing-page">
+  <h1>404</h1>
+  <p>We couldn’t find this page.</p>
+  <p lang="zh-CN">找不到你要访问的页面。</p>
+  <div class="missing-page__links">
+    <a class="btn" href="{{ '/' | relative_url }}">English homepage</a>
+    <a class="btn" lang="zh-CN" href="{{ '/zh_cn/' | relative_url }}">返回中文主页</a>
+  </div>
 </div>

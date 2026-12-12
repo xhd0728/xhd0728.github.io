@@ -253,6 +253,47 @@ async function run(name) {
       await context.close();
       results.push({ engine: name, route, scenario: "language, deep links and resize", status: "pass" });
     }
+    // A missing image should leave an exit and a working next preview.
+    {
+      const context = await browser.newContext({
+        viewport: { width: 320, height: 568 },
+        reducedMotion: "reduce",
+      });
+      const p = await context.newPage();
+      const errors = [];
+      p.on("pageerror", (error) => errors.push(error.message));
+      p.setDefaultTimeout(8000);
+      await p.goto(baseUrl + "/404.html");
+      const recovery = p.locator(".missing-page__links");
+      assert.equal(await recovery.locator("a").first().getAttribute("href"), "/");
+      await recovery.locator('[lang="zh-CN"]').click();
+      await p.waitForURL(baseUrl + "/zh_cn/");
+      await p.evaluate(() => document.fonts.ready);
+      const top = p.locator("#back-to-top");
+      await p.evaluate(() => scrollTo(0, 1200));
+      await p.waitForFunction(() => scrollY > 1100);
+      await top.waitFor({ state: "hidden" });
+      await p.evaluate(() => scrollBy(0, -200));
+      await top.waitFor({ state: "visible" });
+      await p.route("**/images/paper/t2mem.webp", (route) => route.abort());
+      const failed = p.locator("#t2mem .paper-image-link");
+      await failed.click();
+      await p.locator(".lightbox-status").filter({ hasText: "暂时无法加载" }).waitFor();
+      assert.equal(await p.locator(".lightbox-img").isVisible(), false);
+      assert.equal(await p.locator(".lightbox-caption a").getAttribute("href"),
+        baseUrl + "/images/paper/t2mem.webp");
+      await p.locator(".lightbox-close").click();
+      await p.waitForFunction(() => !document.body.classList.contains("lightbox-open"));
+      assert.equal(await failed.evaluate((el) => el === document.activeElement), true);
+      await p.locator("#metamem .paper-image-link").click();
+      await p.locator(".lightbox-img").waitFor();
+      assert.equal(await p.locator(".lightbox-status").isVisible(), false);
+      await p.keyboard.press("Escape");
+      await p.waitForFunction(() => !document.body.classList.contains("lightbox-open"));
+      assert.deepEqual(errors, []);
+      results.push({ engine: name, scenario: "404, scrolling and preview recovery", status: "pass" });
+      await context.close();
+    }
     // Explicit feature fallback: a full-size link works when dialog is unavailable.
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },
