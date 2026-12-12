@@ -266,10 +266,12 @@ body {
    PAGE VIEW COUNT
    ========================================================= */
 .page-view-count {
+  min-height: 1.6em;
   font-size: 0.9em;
   color: var(--c-text-muted);
   line-height: 1.6;
 }
+.page-view-count + .anchor + h2 { margin-top: 1em; }
 .page-view-count i {
   margin-inline-end: 0.18em;
 }
