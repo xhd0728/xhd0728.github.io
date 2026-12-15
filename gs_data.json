@@ -1,7 +1,7 @@
 {
-  "citedby": 107,
-  "citedby5y": 107,
-  "fetched_at": "2026-12-14T15:47:22Z",
+  "citedby": 108,
+  "citedby5y": 108,
+  "fetched_at": "2026-12-15T20:23:45Z",
   "hindex": 5,
   "hindex5y": 5,
   "i10index": 4,
@@ -44,7 +44,7 @@
       "year": 2026
     },
     "_kc_bZDykSQC": {
-      "num_citations": 7,
+      "num_citations": 8,
       "title": "UltraRAG 3.0: No More \"Blind-Box\" Development-Every Line of Reasoning Made Explicit",
       "year": 2026
     },
