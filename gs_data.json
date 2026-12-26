@@ -1,7 +1,7 @@
 {
-  "citedby": 108,
-  "citedby5y": 108,
-  "fetched_at": "2026-12-25T07:44:07Z",
+  "citedby": 110,
+  "citedby5y": 110,
+  "fetched_at": "2026-12-26T07:21:35Z",
   "hindex": 5,
   "hindex5y": 5,
   "i10index": 4,
@@ -29,7 +29,7 @@
       "year": 2026
     },
     "W7OEmFMy1HYC": {
-      "num_citations": 43,
+      "num_citations": 45,
       "title": "MMAD: Multi-modal Movie Audio Description",
       "year": 2024
     },
